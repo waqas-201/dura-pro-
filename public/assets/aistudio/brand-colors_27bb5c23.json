@@ -1,0 +1,71 @@
+{
+  "design_direction": "Quiet Luxury Architectural Paint House (inspired by Benjamin Moore, Farrow & Ball, Jotun Nuances, and Portola Paints)",
+  "architectural_brand_palette": [
+    {
+      "name": "Warm Alabaster",
+      "role": "Primary Canvas / Studio & Outro Background (replaces stark white)",
+      "hex": "#F6F3EE",
+      "rgb": [246, 243, 238]
+    },
+    {
+      "name": "Soft Travertine",
+      "role": "Elevated Editorial Cards / Swatch Framing / Secondary Surfaces",
+      "hex": "#EDE8DF",
+      "rgb": [237, 232, 223]
+    },
+    {
+      "name": "Warm Stone",
+      "role": "1-2px Architectural Hairline Borders & Dividers",
+      "hex": "#D8D0C4",
+      "rgb": [216, 208, 196]
+    },
+    {
+      "name": "Espresso Charcoal",
+      "role": "Primary Headlines / Body Copy / High-Legibility Soft Ink",
+      "hex": "#262320",
+      "rgb": [38, 35, 32]
+    },
+    {
+      "name": "Muted Taupe",
+      "role": "Secondary Copy / Heritage Metadata / Eyebrows",
+      "hex": "#6B655D",
+      "rgb": [107, 101, 93]
+    },
+    {
+      "name": "Architectural Slate Navy",
+      "role": "Refined Sober Accent (desaturated evolution of logo blue)",
+      "hex": "#354A6B",
+      "rgb": [53, 74, 107]
+    },
+    {
+      "name": "Burnished Terracotta",
+      "role": "Sparing Warm Architectural Hairline Accent (never large loud bars)",
+      "hex": "#B86B4B",
+      "rgb": [184, 107, 75]
+    },
+    {
+      "name": "Brushed Champagne",
+      "role": "Quiet Luxury Metallic Accent / Hairlines on Dark Glass",
+      "hex": "#C5AA7E",
+      "rgb": [197, 170, 126]
+    },
+    {
+      "name": "Deep Umber Slate",
+      "role": "Matte Dark Editorial Glass Cards / Lower-Thirds / Subtle CTA Pill",
+      "hex": "#23201D",
+      "rgb": [35, 32, 29]
+    },
+    {
+      "name": "Soft Off-White Ink",
+      "role": "Text on Dark Editorial Cards (gentle contrast, zero glare)",
+      "hex": "#F5F2EC",
+      "rgb": [245, 242, 236]
+    }
+  ],
+  "logo_mark_reference_only": {
+    "note": "Exact colors inside the unaltered official Dura-Pro logo PNG. DO NOT use these saturated colors as page backgrounds, thick bars, corner triangles, or loud CTA fills.",
+    "logo_royal_blue": "#2448A4",
+    "logo_vibrant_orange": "#F47014",
+    "logo_charcoal_ink": "#201C20"
+  }
+}

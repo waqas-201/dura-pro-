@@ -1,0 +1,217 @@
+{
+  "services": [
+    {
+      "id": "interior-architectural-painting",
+      "title": "Interior Architectural Painting",
+      "category": "Residential & Commercial",
+      "rate_benchmark_pkr": "PKR 55 \u2013 140 / sq. ft. (system dependent)",
+      "summary": "Museum-grade wall & ceiling finishes in velvet matte, eggshell, and low-VOC luxury emulsions for DHA & Clifton residences.",
+      "process": [
+        "Moisture & substrate audit",
+        "Dustless sanding & skim putty",
+        "Alkali-resistant primer",
+        "2\u20133 precision topcoats",
+        "Zero-splatter handover"
+      ],
+      "ideal_for": "DHA Phases 1\u20138 Villas, Clifton Apartments, Corporate Suites"
+    },
+    {
+      "id": "exterior-coastal-facade",
+      "title": "Exterior & Coastal Facade Protection",
+      "category": "Weatherproofing & High-Rise",
+      "rate_benchmark_pkr": "PKR 65 \u2013 160 / sq. ft.",
+      "summary": "Salt-air and UV-shielded elastomeric facade coatings engineered specifically for Karachi's coastal humidity and monsoon exposure.",
+      "process": [
+        "High-pressure wash & efflorescence treatment",
+        "Elastomeric crack bridging",
+        "Penetrating exterior sealer",
+        "UV-stable weather shield topcoats"
+      ],
+      "ideal_for": "High-Rise Towers, Coastal Clifton Bungalows, Commercial Plazas"
+    },
+    {
+      "id": "rockwall-architectural-textures",
+      "title": "Rockwall, Limewash & Microcement Textures",
+      "category": "Signature Decorative Finishes",
+      "rate_benchmark_pkr": "PKR 90 \u2013 480 / sq. ft.",
+      "summary": "Hand-troweled natural stone Rockwall, European limewash, travertine plaster, and seamless microcement feature walls.",
+      "process": [
+        "On-site daylight sample board",
+        "Reinforced base coat",
+        "Artisan trowel/spray application",
+        "Breathable hydrophobic top sealer"
+      ],
+      "ideal_for": "Double-Height Lobbies, Exterior Elevations, Feature Walls"
+    },
+    {
+      "id": "builder-turnkey-highrise",
+      "title": "High-Rise & Developer Turnkey Contracts",
+      "category": "B2B Institutional",
+      "rate_benchmark_pkr": "Custom BOQ / Tender Pricing",
+      "summary": "Full-lifecycle painting execution for Karachi's premier real estate developers with dedicated site engineers, safety rigging, and milestone SLAs.",
+      "process": [
+        "BOQ & substrate specification",
+        "Dedicated site supervisor & QA logs",
+        "Multi-floor swing-stage execution",
+        "Snag-list clearance & handover"
+      ],
+      "ideal_for": "Builders, Architects, Commercial Towers, Malls"
+    },
+    {
+      "id": "roof-waterproofing-heatproofing",
+      "title": "Zero-Demolition Roof Waterproofing & Heat Proofing",
+      "category": "Structural Protection",
+      "rate_benchmark_pkr": "PKR 85 \u2013 190 / sq. ft.",
+      "summary": "Multi-layer elastomeric membrane and solar-reflective cool-roof coatings that stop monsoon seepage and cut indoor temperatures by up to 6\u00b0C.",
+      "process": [
+        "Thermal/moisture scan",
+        "Fillet & parapet sealing",
+        "Fiber-mesh reinforced membrane",
+        "Solar-reflective topcoat"
+      ],
+      "ideal_for": "Concrete Roof Slabs, Terraces, Overhead Water Tanks"
+    },
+    {
+      "id": "epoxy-floor-coatings",
+      "title": "Industrial & Architectural Epoxy Flooring",
+      "category": "Commercial & Heavy-Duty",
+      "rate_benchmark_pkr": "PKR 180 \u2013 450 / sq. ft.",
+      "summary": "Seamless, high-load self-leveling epoxy and PU floor systems for basement parking, showrooms, hospitals, and sports courts.",
+      "process": [
+        "Diamond grinding & shot blasting",
+        "Moisture-barrier epoxy primer",
+        "Self-leveling resin body coat",
+        "Anti-slip / UV-stable polyurethane seal"
+      ],
+      "ideal_for": "Mall Basements, Showrooms, Healthcare, Sports Pavilions"
+    },
+    {
+      "id": "wood-polish-deco-refinishing",
+      "title": "Fine Wood Polish, PU Lacquer & Deco Finishes",
+      "category": "Architectural Millwork",
+      "rate_benchmark_pkr": "PKR 150 \u2013 380 / sq. ft.",
+      "summary": "Furniture-grade matte/gloss polyurethane lacquer, natural teak/ash staining, and automotive-smooth Deco finishes for doors and cabinetry.",
+      "process": [
+        "Stripping & grain preparation",
+        "Wood-rot consolidation",
+        "2K PU sealer coats",
+        "Dust-free spray topcoat"
+      ],
+      "ideal_for": "Main Entrance Doors, Staircases, Custom Wardrobes"
+    }
+  ],
+  "landmark_projects": [
+    {
+      "name": "Shayan Grand Residency",
+      "developer": "Shayan Builders & Developers",
+      "area": "Karachi",
+      "type": "Residential High-Rise",
+      "scope": "Full Exterior Weather-Shield & Interior Turnkey"
+    },
+    {
+      "name": "Iconic Goldline",
+      "developer": "Shayan & Iconic Builders",
+      "area": "Karachi",
+      "type": "Luxury Residential Tower",
+      "scope": "Facade Coating System & Common Area Finishes"
+    },
+    {
+      "name": "Shayan Iconic Homes",
+      "developer": "Shayan Builders & Developers",
+      "area": "Karachi",
+      "type": "Residential Complex",
+      "scope": "Turnkey Architectural Painting"
+    },
+    {
+      "name": "Garden Square",
+      "developer": "Shayan Builders & Jumani Group",
+      "area": "Karachi",
+      "type": "Mixed-Use Residential",
+      "scope": "Exterior Protective Coatings & Interiors"
+    },
+    {
+      "name": "Country Infinity Tower",
+      "developer": "Country Group Builders & Developers",
+      "area": "Clifton, Karachi",
+      "type": "Coastal Luxury High-Rise",
+      "scope": "Salt-Resistant Coastal Facade System"
+    },
+    {
+      "name": "Address Tower",
+      "developer": "Greystone Developers",
+      "area": "Clifton, Karachi",
+      "type": "Luxury High-Rise",
+      "scope": "Architectural Exterior & Interior Finishes"
+    },
+    {
+      "name": "Sadiq Trade Center",
+      "developer": "Al Sadiq Group",
+      "area": "SMCHS, Karachi",
+      "type": "Corporate Commercial Tower",
+      "scope": "Commercial Facade & Executive Interiors"
+    },
+    {
+      "name": "City Tower Mall & Residency",
+      "developer": "Zain Group Builders & Developers",
+      "area": "Safoora, Karachi",
+      "type": "Commercial Mall & Towers",
+      "scope": "High-Traffic Mall Coatings & Parking Epoxy"
+    },
+    {
+      "name": "Afroze Mobile Mall & Residency",
+      "developer": "Thara Group",
+      "area": "Karachi",
+      "type": "Commercial & Residential",
+      "scope": "Turnkey Commercial Painting & Protective Systems"
+    },
+    {
+      "name": "Faizan Heights & Landmark",
+      "developer": "Faizan Builders & Developers",
+      "area": "Karachi",
+      "type": "High-Rise Development",
+      "scope": "Full Building Coating Execution"
+    },
+    {
+      "name": "Centric Tower",
+      "developer": "Centric Builders & Developers",
+      "area": "Gulshan-e-Iqbal, Karachi",
+      "type": "Commercial & Residential",
+      "scope": "Exterior Facade & Interior Finishes"
+    },
+    {
+      "name": "RJ Haven",
+      "developer": "Shaikhani / RJ Group",
+      "area": "PECHS, Karachi",
+      "type": "Residential Tower",
+      "scope": "Architectural Coatings"
+    },
+    {
+      "name": "DR Tower",
+      "developer": "I.S. Dulara / Shoaib Dulara Developers",
+      "area": "Karachi",
+      "type": "High-Rise Tower",
+      "scope": "Turnkey Painting & Weatherproofing"
+    },
+    {
+      "name": "Airport Residency",
+      "developer": "Sheryar Builders",
+      "area": "Karachi",
+      "type": "Residential Project",
+      "scope": "Exterior & Interior Coating System"
+    },
+    {
+      "name": "Tricon Tower",
+      "developer": "Commercial High-Rise Partner",
+      "area": "Karachi",
+      "type": "Corporate Tower",
+      "scope": "Facade Restoration & Protective Coatings"
+    },
+    {
+      "name": "Ignite Clifton Sports Pavilion",
+      "developer": "Ignite Sports Facilities",
+      "area": "Clifton, Karachi",
+      "type": "Sports & Recreation",
+      "scope": "Specialized Court Epoxy & Architectural Finishes"
+    }
+  ]
+}

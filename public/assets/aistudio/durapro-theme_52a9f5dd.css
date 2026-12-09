@@ -1,0 +1,22 @@
+:root {
+  /* Quiet Luxury Architectural Palette — Dura-Pro Painting Co. */
+  --bg-primary: #F6F3EE;          /* Warm Alabaster */
+  --bg-surface: #EDE8DF;          /* Soft Travertine */
+  --border-hairline: #D8D0C4;     /* Warm Stone */
+  --text-primary: #262320;        /* Espresso Charcoal */
+  --text-secondary: #6B655D;      /* Muted Taupe */
+  --accent-navy: #354A6B;         /* Architectural Slate Navy */
+  --accent-terracotta: #B86B4B;   /* Burnished Terracotta (hairlines only) */
+  --accent-champagne: #C5AA7E;    /* Brushed Champagne */
+  --bg-dark-editorial: #23201D;   /* Deep Umber Slate */
+  --text-on-dark: #F5F2EC;        /* Soft Off-White Ink */
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-card: 2px;
+  --radius-pill: 9999px;
+  --transition-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}

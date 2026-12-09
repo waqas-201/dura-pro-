@@ -1,0 +1,65 @@
+{
+  "brand_identity": {
+    "legal_name": "Dura-Pro Painting Co.",
+    "tagline": "Quality, Stress-Free Painting",
+    "heritage": "SINCE 2013 \u2022 KARACHI",
+    "address": "60/3 Bahadurabad, Karachi, Sindh, Pakistan",
+    "primary_whatsapp_phone": "+92 333 2166297",
+    "secondary_corporate_phone": "+92 346 4672443",
+    "email": "duraprocolors@gmail.com",
+    "instagram": "@durapro.colors",
+    "design_ethos": "Quiet Luxury Architectural Paint House (modeled on Benjamin Moore, Farrow & Ball, Jotun Nuances, Little Greene, Portola Paints)"
+  },
+  "color_palette": {
+    "warm_alabaster": {
+      "hex": "#F6F3EE",
+      "role": "Primary Page Canvas"
+    },
+    "soft_travertine": {
+      "hex": "#EDE8DF",
+      "role": "Elevated Surface Cards & Swatch Frames"
+    },
+    "warm_stone": {
+      "hex": "#D8D0C4",
+      "role": "1px Architectural Hairline Borders"
+    },
+    "espresso_charcoal": {
+      "hex": "#262320",
+      "role": "Primary Display & Body Ink"
+    },
+    "muted_taupe": {
+      "hex": "#6B655D",
+      "role": "Secondary Copy & Tracked Eyebrows"
+    },
+    "architectural_slate_navy": {
+      "hex": "#354A6B",
+      "role": "Desaturated Heritage Accent"
+    },
+    "burnished_terracotta": {
+      "hex": "#B86B4B",
+      "role": "Delicate 2px Accent Hairline"
+    },
+    "brushed_champagne": {
+      "hex": "#C5AA7E",
+      "role": "Metallic Hairline on Dark Glass"
+    },
+    "deep_umber_slate": {
+      "hex": "#23201D",
+      "role": "Dark Editorial Sections & Primary CTA Pill"
+    },
+    "soft_off_white": {
+      "hex": "#F5F2EC",
+      "role": "Ink on Dark Sections"
+    }
+  },
+  "typography": {
+    "display_serif": "Playfair Display / Cormorant Garamond / URW Palladio",
+    "body_and_ui_sans": "Inter / Plus Jakarta Sans",
+    "eyebrow_tracking": "0.18em uppercase"
+  },
+  "logo_integrity_rules": [
+    "NEVER redraw, warp, recolor, or generate the logo via AI.",
+    "ALWAYS render the exact official transparent PNG logo untouched on Warm Alabaster (#F6F3EE) or clean neutral header.",
+    "NEVER wrap the logo in a white rectangle or loud colored box."
+  ]
+}

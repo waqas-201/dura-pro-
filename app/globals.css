@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Logo-Derived Architectural Palette — Dura-Pro Painting Co. */
+  --bg-primary: #F7F9FC;          /* Crisp Porcelain Canvas (harmonizes with transparent logo) */
+  --bg-surface: #EEF2F8;          /* Soft Royal-Mist Surface */
+  --border-hairline: #D5DFEE;     /* Architectural Slate-Blue Hairline */
+  --text-primary: #1C2230;        /* Deep Logo Charcoal-Navy Ink */
+  --text-secondary: #515E76;      /* Cool Architectural Slate */
+  --accent-navy: #254AA5;         /* Exact Logo Royal Blue */
+  --accent-terracotta: #F47116;   /* Exact Logo Vibrant Orange (hairlines & active rules) */
+  --accent-champagne: #FA9D55;    /* Warm Logo Orange Highlight (for dark navy surfaces) */
+  --bg-dark-editorial: #162F6A;   /* Deepened Logo Royal Navy (CTAs & dark sections) */
+  --text-on-dark: #F5F8FD;        /* Crisp Off-White on Deep Royal Navy */
+
+  --radius-card: 2px;
+  --radius-pill: 9999px;
+  --transition-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-alabaster: #F7F9FC;
+  --color-travertine: #EEF2F8;
+  --color-stone: #D5DFEE;
+  --color-espresso: #1C2230;
+  --color-taupe: #515E76;
+  --color-slate-navy: #254AA5;
+  --color-terracotta: #F47116;
+  --color-champagne: #FA9D55;
+  --color-umber: #162F6A;
+  --color-offwhite: #F5F8FD;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-navy);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
