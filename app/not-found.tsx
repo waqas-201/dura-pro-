@@ -1,41 +1,35 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <section className="bg-alabaster py-24 sm:py-32">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-        <div className="max-w-xl">
-          <div className="flex items-center gap-4">
-            <span className="h-[2px] w-8 bg-terracotta shrink-0" aria-hidden="true" />
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-navy">
-              404 · Page Not Found
-            </p>
-          </div>
-          <h1 className="mt-5 font-serif text-4xl font-normal text-espresso sm:text-5xl">
-            This surface could not be found.
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-taupe">
-            The page you requested may have moved. Explore our coating systems, 2027 curated
-            shades, or landmark Karachi projects instead.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-umber px-6 text-sm font-medium text-offwhite transition-colors hover:bg-slate-navy"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Return Home</span>
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex h-11 items-center justify-center border border-stone bg-alabaster px-6 text-sm font-medium text-espresso transition-colors hover:bg-travertine"
-            >
-              Browse Coating Systems
-            </Link>
-          </div>
-        </div>
+    <section className="flex min-h-[calc(100svh-4rem)] w-full flex-col justify-center bg-umber px-6 py-20 text-offwhite sm:min-h-[calc(100svh-5rem)] sm:px-10 lg:px-14">
+      <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-champagne">
+        404 · PAGE NOT FOUND
+      </p>
+      <h1 className="mt-4 max-w-4xl font-sans text-[clamp(3rem,6.5vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-offwhite text-balance">
+        This Surface Could Not Be Found.
+      </h1>
+      <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-offwhite/85 sm:text-xl">
+        Explore our state-of-the-art homeowner texture services or bulk builder supply and BOQ
+        portal instead.
+      </p>
+      <div className="mt-9 flex flex-wrap gap-4">
+        <Link
+          href="/"
+          className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-terracotta px-7 text-sm font-bold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#DC610D]"
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Return Home</span>
+        </Link>
+        <Link
+          href="/services"
+          className="inline-flex h-13 items-center justify-center gap-2 rounded-full border-2 border-offwhite/80 px-7 text-sm font-bold text-offwhite whitespace-nowrap shrink-0 transition-colors hover:bg-offwhite hover:text-espresso"
+        >
+          <span>Browse Coating Systems</span>
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

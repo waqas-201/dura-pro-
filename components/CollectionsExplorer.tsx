@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Check, Plus, X, ArrowUpRight } from 'lucide-react';
+import { Check, Plus, X, ArrowUpRight, ArrowRight } from 'lucide-react';
 import {
   SHADE_COLLECTIONS,
   SHADE_COLLECTION_META,
@@ -75,7 +75,7 @@ export function CollectionsExplorer() {
   );
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+    <div className="w-full px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
       {/* Filter & Search Bar */}
       <div className="flex flex-col justify-between gap-4 border-b border-stone pb-6 lg:flex-row lg:items-center">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Shade collections">
@@ -88,10 +88,10 @@ export function CollectionsExplorer() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveCollection(col)}
-                className={`h-10 border px-4 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`h-11 border px-4 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? 'border-umber bg-umber text-offwhite'
-                    : 'border-stone bg-alabaster text-espresso hover:border-espresso/40'
+                    : 'border-stone bg-alabaster text-espresso hover:border-umber'
                 }`}
               >
                 {col}
@@ -100,7 +100,7 @@ export function CollectionsExplorer() {
           })}
         </div>
 
-        <div className="w-full lg:w-72">
+        <div className="w-full lg:w-80">
           <label htmlFor="shade-search" className="sr-only">
             Search shades by name, code, or undertone
           </label>
@@ -110,21 +110,21 @@ export function CollectionsExplorer() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search shade, code, or tone..."
-            className="h-10 w-full border border-stone bg-alabaster px-3.5 text-sm text-espresso placeholder:text-taupe/60"
+            className="h-11 w-full border border-stone bg-alabaster px-4 text-sm font-medium text-espresso placeholder:text-taupe/60"
           />
         </div>
       </div>
 
       {/* Physical Sample Board Tray */}
-      <div className="mt-8 border border-stone bg-umber p-6 text-offwhite sm:p-7">
+      <div className="mt-8 border border-stone bg-umber p-6 text-offwhite sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-champagne">
-              Physical Sample Board Tray · Up to 3 Architectural Boards
+            <p className="text-xs font-bold tracking-[0.16em] text-champagne uppercase">
+              Physical Sample Board Tray · Up to 3 Boards
             </p>
-            <p className="mt-1 text-sm text-offwhite/80">
-              Select up to three shades or Rockwall finishes to compare side-by-side under your
-              property’s natural daylight.
+            <p className="mt-1.5 text-sm font-medium text-offwhite/85">
+              Pick up to 3 shades or Rockwall textures to test in your villa daylight or builder
+              mockup wall.
             </p>
           </div>
 
@@ -132,7 +132,7 @@ export function CollectionsExplorer() {
             {trayShades.map((shade) => (
               <div
                 key={shade.id}
-                className="flex items-center gap-2.5 border border-champagne/30 bg-offwhite/5 px-3 py-2 text-xs"
+                className="flex items-center gap-2.5 border border-champagne/35 bg-[#0E2049] px-3 py-2 text-xs font-bold"
               >
                 <span
                   className="h-5 w-5 shrink-0 border border-offwhite/30"
@@ -146,7 +146,7 @@ export function CollectionsExplorer() {
                   type="button"
                   onClick={() => toggleTrayShade(shade)}
                   aria-label={`Remove ${shade.name} from sample tray`}
-                  className="text-offwhite/60 hover:text-offwhite"
+                  className="text-offwhite/70 hover:text-offwhite"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -158,10 +158,10 @@ export function CollectionsExplorer() {
                 href={sampleOrderWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-alabaster px-5 text-xs font-semibold text-espresso whitespace-nowrap transition-opacity hover:opacity-90"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-terracotta px-6 text-xs font-bold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#DC610D]"
               >
                 <span>Order Boards on WhatsApp</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -170,10 +170,12 @@ export function CollectionsExplorer() {
 
       {/* Swatch Catalog Grid */}
       {filteredShades.length === 0 ? (
-        <div className="mt-10 border border-stone bg-travertine p-12 text-center">
-          <p className="font-serif text-2xl text-espresso">No matching architectural shades found.</p>
-          <p className="mt-2 text-sm text-taupe">
-            Clear your search filter or request custom spectrometer tinting from our Bahadurabad studio.
+        <div className="mt-10 border border-stone bg-alabaster p-12 text-center">
+          <p className="font-sans text-2xl font-extrabold text-espresso">
+            No matching architectural shades found.
+          </p>
+          <p className="mt-2 text-sm font-medium text-taupe">
+            Clear your search or request custom spectrometer tinting from our Bahadurabad studio.
           </p>
           <button
             type="button"
@@ -181,7 +183,7 @@ export function CollectionsExplorer() {
               setSearchQuery('');
               setActiveCollection('All');
             }}
-            className="mt-5 h-10 border border-stone bg-alabaster px-5 text-xs font-medium text-espresso"
+            className="mt-5 h-11 rounded-full bg-umber px-6 text-xs font-bold text-offwhite"
           >
             Reset Archive Filters
           </button>
@@ -197,32 +199,27 @@ export function CollectionsExplorer() {
               >
                 <div>
                   <div
-                    className="relative h-44 w-full border-b border-stone"
+                    className="relative h-48 w-full border-b border-stone"
                     style={{ backgroundColor: shade.hex }}
                   >
-                    <span className="absolute bottom-3 left-3 bg-umber/80 px-2.5 py-1 font-mono text-[11px] text-offwhite tabular-nums">
+                    <span className="absolute bottom-3 left-3 bg-umber/90 px-2.5 py-1 font-mono text-[11px] font-bold text-offwhite tabular-nums">
                       {shade.code} · LRV {shade.lrv}
                     </span>
                   </div>
 
                   <div className="p-5">
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-taupe">
-                      {shade.collection}
+                    <p className="text-[11px] font-bold tracking-[0.14em] text-slate-navy uppercase">
+                      {shade.recommendedSheen}
                     </p>
-                    <h2 className="mt-1.5 font-serif text-2xl font-normal text-espresso">
+                    <h2 className="mt-1.5 font-sans text-2xl font-extrabold tracking-[-0.02em] text-espresso">
                       {shade.name}
                     </h2>
-                    <p className="mt-2 text-xs leading-relaxed text-taupe">{shade.description}</p>
-                    <p className="mt-3 text-xs text-espresso/85">
-                      <span className="text-taupe">Undertone: </span>
-                      {shade.undertone}
+                    <p className="mt-2 text-xs font-medium leading-relaxed text-taupe">
+                      {shade.description}
                     </p>
-                    <p className="mt-1 text-xs text-espresso/85">
+                    <p className="mt-3 text-xs font-semibold text-espresso">
                       <span className="text-taupe">Best for: </span>
                       {shade.bestFor}
-                    </p>
-                    <p className="mt-1.5 font-mono text-[11px] text-taupe tabular-nums">
-                      {shade.recommendedSheen} · {shade.hex}
                     </p>
                   </div>
                 </div>
@@ -231,21 +228,21 @@ export function CollectionsExplorer() {
                   <button
                     type="button"
                     onClick={() => toggleTrayShade(shade)}
-                    className={`inline-flex h-10 w-full items-center justify-center gap-2 border text-xs font-medium transition-colors ${
+                    className={`inline-flex h-11 w-full items-center justify-center gap-2 border text-xs font-bold transition-colors ${
                       inTray
-                        ? 'border-umber bg-umber text-offwhite'
-                        : 'border-stone bg-travertine text-espresso hover:border-espresso/40'
+                        ? 'border-terracotta bg-terracotta text-white'
+                        : 'border-stone bg-travertine text-espresso hover:border-umber hover:bg-umber hover:text-offwhite'
                     }`}
                   >
                     {inTray ? (
                       <>
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>Selected for Sample Board</span>
                       </>
                     ) : (
                       <>
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>Add to Sample Board Tray</span>
+                        <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>Add to Sample Tray</span>
                       </>
                     )}
                   </button>
@@ -257,25 +254,26 @@ export function CollectionsExplorer() {
       )}
 
       {/* Custom Architectural Tinting Callout */}
-      <div className="mt-14 flex flex-col items-start justify-between gap-6 border border-stone bg-travertine p-8 md:flex-row md:items-center">
+      <div className="mt-14 flex flex-col items-start justify-between gap-6 border border-stone bg-umber p-8 text-offwhite sm:p-10 md:flex-row md:items-center">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-taupe">
-            Architect &amp; Interior Designer Matching
+          <p className="text-xs font-bold tracking-[0.16em] text-champagne uppercase">
+            Custom Tinting · Homeowner &amp; Builder Batches
           </p>
-          <h2 className="mt-2 font-serif text-2xl font-normal text-espresso sm:text-3xl">
-            Need a Custom NCS, RAL, or Bespoke Mineral Limewash Tint?
+          <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-[-0.025em] text-offwhite sm:text-4xl">
+            Need a Custom NCS, RAL, or Bespoke Rockwall Mix?
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-taupe">
-            We match international paint specifications and trowel bespoke stone aggregate samples
-            directly on your site before batch approval.
+          <p className="mt-2 max-w-2xl text-sm font-medium text-offwhite/80">
+            We match international shade specs and trowel custom mineral samples on your wall —
+            for single villas with full labor or 500-drum developer orders.
           </p>
         </div>
         <button
           type="button"
           onClick={() => openBookingDrawer('Physical Sample Board Consultation')}
-          className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-umber px-7 text-sm font-medium text-offwhite whitespace-nowrap transition-opacity hover:opacity-90"
+          className="inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-full bg-terracotta px-7 text-sm font-bold text-white whitespace-nowrap transition-colors hover:bg-[#DC610D]"
         >
-          Book Sample Consultation
+          <span>Book Sample Consultation</span>
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </button>
       </div>
     </div>

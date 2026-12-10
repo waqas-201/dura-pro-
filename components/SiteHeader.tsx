@@ -34,10 +34,8 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
-        scrolled
-          ? 'bg-alabaster/95 border-b border-stone backdrop-blur-sm'
-          : 'bg-alabaster/92 border-b border-stone/70'
+      className={`sticky top-0 z-40 w-full bg-alabaster transition-colors duration-300 ${
+        scrolled ? 'border-b border-stone shadow-xs' : 'border-b border-stone/80'
       }`}
     >
       <div className="flex h-16 w-full items-center justify-between gap-6 px-5 sm:h-20 sm:px-10 lg:px-14">

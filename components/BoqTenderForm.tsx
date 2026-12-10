@@ -1,14 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, ArrowUpRight, FileText, Download } from 'lucide-react';
+import { Check, ArrowUpRight, ArrowRight, FileText, Download } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/lib/brand';
 import { validateEmail, validatePakistaniPhone } from '@/lib/estimator';
 
+const DELIVERY_MODES = [
+  'Material Supply Only (Without Labor)',
+  'Turnkey Supply + Skilled Labor',
+  'Compare Both Quotes',
+] as const;
+
+type DeliveryMode = (typeof DELIVERY_MODES)[number];
+
 const B2B_SCOPES = [
-  'Exterior Coastal Facade & Swing-Stage Rigging',
-  'Full Tower Interior Turnkey Painting',
+  'Bulk Wall Paint & Emulsion Supply / Application',
   'Natural Rockwall / Mineral Texture Elevations',
+  'Exterior Coastal Facade & Swing-Stage Rigging',
   'Basement Parking Self-Leveling Epoxy',
   'Roof Elastomeric Waterproofing & Heat Proofing',
   'Architectural Wood Polish & 2K PU Millwork',
@@ -16,6 +24,7 @@ const B2B_SCOPES = [
 
 interface TenderReceipt {
   reference: string;
+  deliveryMode: DeliveryMode;
   firm: string;
   contactName: string;
   role: string;
@@ -28,6 +37,9 @@ interface TenderReceipt {
 }
 
 export function BoqTenderForm() {
+  const [deliveryMode, setDeliveryMode] = useState<DeliveryMode>(
+    'Material Supply Only (Without Labor)'
+  );
   const [firm, setFirm] = useState('');
   const [contactName, setContactName] = useState('');
   const [role, setRole] = useState('Developer / Builder');
@@ -57,6 +69,10 @@ export function BoqTenderForm() {
       `Corporate & Tender Desk: ${BRAND.corporatePhone}`,
       `WhatsApp Concierge: ${BRAND.primaryPhone}`,
       `Email: ${BRAND.email}`,
+      '',
+      'TWO BUILDER ENGAGEMENT MODELS:',
+      'A) Material Supply Only (Without Labor) — Factory-direct bulk wall paint & Rockwall texture dispatch',
+      'B) Turnkey Supply + Skilled Labor — Complete BOQ execution with insured high-rise swing-stage crews',
       '',
       'CORE INSTITUTIONAL CAPABILITIES:',
       '01. High-Rise Exterior Elastomeric & Salt-Air Coastal Facade Systems',
@@ -116,6 +132,7 @@ export function BoqTenderForm() {
     setError(null);
     setReceipt({
       reference,
+      deliveryMode,
       firm: firm.trim(),
       contactName: contactName.trim(),
       role,
@@ -132,23 +149,23 @@ export function BoqTenderForm() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border border-stone bg-alabaster p-5">
         <div className="flex items-center gap-3">
-          <FileText className="h-5 w-5 text-slate-navy shrink-0" />
+          <FileText className="h-5 w-5 text-slate-navy shrink-0" aria-hidden="true" />
           <div>
-            <p className="text-sm font-medium text-espresso">
+            <p className="text-sm font-extrabold text-espresso">
               Corporate Pre-Qualification &amp; Capability Brief (2026)
             </p>
-            <p className="text-xs text-taupe">
-              Includes 16 verified Karachi landmark references, safety rigging specs &amp; SLA terms.
+            <p className="text-xs font-medium text-taupe">
+              16 verified Karachi landmark references, trade supply terms &amp; HSE rigging specs.
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={handleDownloadProfile}
-          className="inline-flex h-10 items-center gap-2 border border-stone bg-travertine px-4 text-xs font-medium text-espresso whitespace-nowrap transition-colors hover:border-espresso/40"
+          className="inline-flex h-10 items-center gap-2 border border-umber bg-umber px-4 text-xs font-bold text-offwhite whitespace-nowrap shrink-0 transition-colors hover:bg-slate-navy"
         >
-          <Download className="h-3.5 w-3.5" />
-          <span>Download Corporate Brief</span>
+          <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>Download Brief</span>
         </button>
       </div>
 
@@ -157,50 +174,62 @@ export function BoqTenderForm() {
           <div data-testid="boq-confirmation" className="space-y-6">
             <div className="border border-stone bg-travertine p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-umber text-offwhite">
-                  <Check className="h-4 w-4" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-white">
+                  <Check className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-taupe">
-                    Tender &amp; BOQ Brief Registered
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-navy">
+                    Builder Quote &amp; BOQ Registered
                   </p>
-                  <p className="font-mono text-sm font-medium text-espresso tabular-nums">
+                  <p className="font-mono text-sm font-bold text-espresso tabular-nums">
                     {receipt.reference}
                   </p>
                 </div>
               </div>
 
-              <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-stone pt-5 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="text-xs text-taupe">Organization</dt>
-                  <dd className="font-medium text-espresso">{receipt.firm}</dd>
+              <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-stone pt-5 text-sm sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <dt className="text-xs font-bold text-taupe uppercase">Delivery Mode</dt>
+                  <dd className="mt-0.5 font-sans text-base font-extrabold text-terracotta">
+                    {receipt.deliveryMode}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-taupe">Contact Person</dt>
-                  <dd className="text-espresso">
+                  <dt className="text-xs font-bold text-taupe uppercase">Organization</dt>
+                  <dd className="font-bold text-espresso">{receipt.firm}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-bold text-taupe uppercase">Contact Person</dt>
+                  <dd className="font-medium text-espresso">
                     {receipt.contactName} ({receipt.role})
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-taupe">Direct Phone</dt>
-                  <dd className="font-mono text-xs text-espresso tabular-nums">{receipt.phone}</dd>
+                  <dt className="text-xs font-bold text-taupe uppercase">Direct Phone</dt>
+                  <dd className="font-mono text-xs font-bold text-espresso tabular-nums">
+                    {receipt.phone}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-taupe">Scale &amp; Location</dt>
-                  <dd className="text-espresso">
+                  <dt className="text-xs font-bold text-taupe uppercase">Scale &amp; Location</dt>
+                  <dd className="font-medium text-espresso">
                     {receipt.estimatedArea} · {receipt.projectLocation}
                   </dd>
                 </div>
                 <div className="sm:col-span-2">
-                  <dt className="text-xs text-taupe">Selected Scopes</dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-espresso">
+                  <dt className="text-xs font-bold text-taupe uppercase">Selected Scopes</dt>
+                  <dd className="mt-1 text-xs font-medium leading-relaxed text-espresso">
                     {receipt.selectedScopes.join(' · ')}
                   </dd>
                 </div>
                 {receipt.boqFileName && (
                   <div className="sm:col-span-2">
-                    <dt className="text-xs text-taupe">Referenced BOQ / Drawing File</dt>
-                    <dd className="font-mono text-xs text-espresso">{receipt.boqFileName}</dd>
+                    <dt className="text-xs font-bold text-taupe uppercase">
+                      Referenced BOQ / Drawing File
+                    </dt>
+                    <dd className="font-mono text-xs font-bold text-espresso">
+                      {receipt.boqFileName}
+                    </dd>
                   </div>
                 )}
               </dl>
@@ -209,49 +238,84 @@ export function BoqTenderForm() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href={buildWhatsAppUrl(
-                  `Corporate Tender Brief (${receipt.reference})\nFirm: ${receipt.firm}\nContact: ${receipt.contactName} (${receipt.role})\nLocation: ${receipt.projectLocation}\nScale: ${receipt.estimatedArea}\nScopes: ${receipt.selectedScopes.join(', ')}`,
+                  `Corporate Builder Quote (${receipt.reference})\nDelivery Mode: ${receipt.deliveryMode}\nFirm: ${receipt.firm}\nContact: ${receipt.contactName} (${receipt.role})\nLocation: ${receipt.projectLocation}\nScale: ${receipt.estimatedArea}\nScopes: ${receipt.selectedScopes.join(', ')}`,
                   true
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-umber px-7 text-xs font-medium text-offwhite transition-opacity hover:opacity-90"
+                className="inline-flex h-13 items-center gap-2 rounded-full bg-terracotta px-7 text-sm font-bold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#DC610D]"
               >
                 <span>Dispatch to Corporate Desk ({BRAND.corporatePhone})</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
               <button
                 type="button"
                 onClick={() => setReceipt(null)}
-                className="inline-flex h-12 items-center border border-stone px-6 text-xs font-medium text-espresso hover:bg-travertine"
+                className="inline-flex h-13 items-center rounded-full border-2 border-umber px-6 text-sm font-bold text-espresso whitespace-nowrap shrink-0 hover:bg-umber hover:text-offwhite"
               >
-                Submit Another Tender
+                Submit Another Quote
               </button>
             </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-taupe">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-navy">
                 48-Hour Commercial Proposal SLA
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-normal text-espresso">
-                Submit BOQ or Request Pre-Qualification
+              <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-[-0.025em] text-espresso sm:text-3xl">
+                Request Bulk Trade Supply or Turnkey BOQ
               </h2>
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="border border-terracotta/50 bg-travertine px-4 py-3 text-sm text-espresso"
+                className="border border-terracotta bg-travertine px-4 py-3 text-sm font-bold text-espresso"
               >
                 {error}
               </div>
             )}
 
+            {/* Required Delivery Mode Selector: Without Labor vs With Labor */}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-espresso">
+                Select Builder Delivery Mode *
+              </p>
+              <div
+                role="radiogroup"
+                aria-label="Builder delivery mode"
+                className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+              >
+                {DELIVERY_MODES.map((mode) => {
+                  const active = deliveryMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setDeliveryMode(mode)}
+                      className={`border px-3.5 py-3 text-left text-xs font-bold leading-snug transition-colors ${
+                        active
+                          ? 'border-terracotta bg-umber text-offwhite'
+                          : 'border-stone bg-travertine text-espresso hover:border-umber'
+                      }`}
+                    >
+                      {mode}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="boq-firm" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
-                  Developer / Architectural Firm *
+                <label
+                  htmlFor="boq-firm"
+                  className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+                >
+                  Builder / Developer / Firm *
                 </label>
                 <input
                   id="boq-firm"
@@ -260,12 +324,15 @@ export function BoqTenderForm() {
                   value={firm}
                   onChange={(e) => setFirm(e.target.value)}
                   placeholder="e.g. Horizon Builders / Studio A"
-                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm text-espresso"
+                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm font-medium text-espresso"
                 />
               </div>
 
               <div>
-                <label htmlFor="boq-contact" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
+                <label
+                  htmlFor="boq-contact"
+                  className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+                >
                   Contact Person *
                 </label>
                 <input
@@ -275,21 +342,24 @@ export function BoqTenderForm() {
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="e.g. Engr. Salman Qureshi"
-                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm text-espresso"
+                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm font-medium text-espresso"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label htmlFor="boq-role" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
+                <label
+                  htmlFor="boq-role"
+                  className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+                >
                   Role
                 </label>
                 <select
                   id="boq-role"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3 text-sm text-espresso"
+                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3 text-sm font-medium text-espresso"
                 >
                   <option value="Developer / Builder">Developer / Builder</option>
                   <option value="Principal Architect">Principal Architect</option>
@@ -299,7 +369,10 @@ export function BoqTenderForm() {
               </div>
 
               <div>
-                <label htmlFor="boq-phone" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
+                <label
+                  htmlFor="boq-phone"
+                  className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+                >
                   Phone / WhatsApp *
                 </label>
                 <input
@@ -309,12 +382,15 @@ export function BoqTenderForm() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+92 346 4672443"
-                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm text-espresso"
+                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm font-medium text-espresso"
                 />
               </div>
 
               <div>
-                <label htmlFor="boq-email" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
+                <label
+                  htmlFor="boq-email"
+                  className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+                >
                   Corporate Email
                 </label>
                 <input
@@ -323,14 +399,17 @@ export function BoqTenderForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="projects@company.pk"
-                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm text-espresso"
+                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm font-medium text-espresso"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="boq-location" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
+                <label
+                  htmlFor="boq-location"
+                  className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+                >
                   Project Location
                 </label>
                 <input
@@ -338,19 +417,22 @@ export function BoqTenderForm() {
                   type="text"
                   value={projectLocation}
                   onChange={(e) => setProjectLocation(e.target.value)}
-                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm text-espresso"
+                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3.5 text-sm font-medium text-espresso"
                 />
               </div>
 
               <div>
-                <label htmlFor="boq-area" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
+                <label
+                  htmlFor="boq-area"
+                  className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+                >
                   Estimated Project Scale
                 </label>
                 <select
                   id="boq-area"
                   value={estimatedArea}
                   onChange={(e) => setEstimatedArea(e.target.value)}
-                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3 text-sm text-espresso"
+                  className="mt-2 h-11 w-full border border-stone bg-alabaster px-3 text-sm font-medium text-espresso"
                 >
                   <option value="10,000 – 50,000 sq. ft.">10,000 – 50,000 sq. ft.</option>
                   <option value="50,000+ sq. ft.">50,000 – 150,000 sq. ft. (Mid-Rise)</option>
@@ -365,10 +447,10 @@ export function BoqTenderForm() {
             </div>
 
             <div>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-taupe">
-                Required Coating Packages *
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-espresso">
+                Required Paint &amp; Texture Packages *
               </p>
-              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {B2B_SCOPES.map((scope) => {
                   const checked = selectedScopes.includes(scope);
                   return (
@@ -376,8 +458,8 @@ export function BoqTenderForm() {
                       key={scope}
                       className={`flex cursor-pointer items-center gap-3 border px-3.5 py-3 text-xs transition-colors ${
                         checked
-                          ? 'border-umber bg-travertine font-medium text-espresso'
-                          : 'border-stone bg-alabaster text-taupe hover:text-espresso'
+                          ? 'border-umber bg-travertine font-bold text-espresso'
+                          : 'border-stone bg-alabaster font-medium text-taupe hover:text-espresso'
                       }`}
                     >
                       <input
@@ -394,37 +476,44 @@ export function BoqTenderForm() {
             </div>
 
             <div>
-              <label htmlFor="boq-file" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
-                Attach BOQ / Elevation Schedule (PDF, XLSX, DWG — Optional)
+              <label
+                htmlFor="boq-file"
+                className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+              >
+                Attach BOQ / Elevation Schedule (Optional)
               </label>
               <input
                 id="boq-file"
                 type="file"
                 accept=".pdf,.xlsx,.xls,.csv,.dwg,.doc,.docx"
                 onChange={(e) => setBoqFileName(e.target.files?.[0]?.name || null)}
-                className="mt-2 block w-full border border-stone bg-travertine px-3 py-2.5 text-xs text-espresso file:mr-4 file:border-0 file:bg-umber file:px-3 file:py-1.5 file:text-xs file:text-offwhite"
+                className="mt-2 block w-full border border-stone bg-travertine px-3 py-2.5 text-xs font-medium text-espresso file:mr-4 file:border-0 file:bg-umber file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-offwhite"
               />
             </div>
 
             <div>
-              <label htmlFor="boq-notes" className="block text-[11px] uppercase tracking-[0.16em] text-taupe">
-                Tender Schedule &amp; Specification Notes
+              <label
+                htmlFor="boq-notes"
+                className="block text-xs font-bold uppercase tracking-[0.12em] text-espresso"
+              >
+                Volume / Specification Notes
               </label>
               <textarea
                 id="boq-notes"
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Preferred paint manufacturer spec (Jotun, Dulux, Nippon), target mobilization month, mock-up apartment date..."
-                className="mt-2 w-full border border-stone bg-alabaster p-3.5 text-sm text-espresso"
+                placeholder="Drum counts, Rockwall bag volume, preferred brand spec (Jotun, Dulux, Nippon), or mobilization timeline..."
+                className="mt-2 w-full border border-stone bg-alabaster p-3.5 text-sm font-medium text-espresso"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex h-12 w-full items-center justify-center rounded-full bg-umber px-7 text-sm font-medium text-offwhite transition-opacity hover:opacity-90"
+              className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-7 text-sm font-bold text-white transition-colors hover:bg-[#DC610D]"
             >
-              Submit BOQ &amp; Request Commercial Proposal
+              <span>Submit Builder Quote / BOQ</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </button>
           </form>
         )}

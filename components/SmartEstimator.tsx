@@ -53,17 +53,20 @@ const SHORT_CONDITION_LABELS: Record<WallCondition, string> = {
   'dampness-repair': 'Dampness Repair',
 };
 
+const MATERIAL_ONLY_RATIO = 0.56;
+
 export function SmartEstimator() {
   const { setConciergeContext } = useConcierge();
 
+  const [executionMode, setExecutionMode] = useState<'with-labor' | 'material-only'>('with-labor');
   const [propertyType, setPropertyType] = useState<PropertyType>('villa');
-  const [finishTier, setFinishTier] = useState<FinishTier>('interior-architectural-painting');
+  const [finishTier, setFinishTier] = useState<FinishTier>('rockwall-architectural-textures');
   const [wallCondition, setWallCondition] = useState<WallCondition>('good-existing');
   const [plotUnit, setPlotUnit] = useState<'sq-yds' | 'marla'>('sq-yds');
   const [activeSqYds, setActiveSqYds] = useState<PlotPresetSqYds | null>(500);
   const [activeMarla, setActiveMarla] = useState<PlotPresetMarla | null>(null);
   const [areaSqFt, setAreaSqFt] = useState<number>(() =>
-    convertPlotSqYdsToPaintableSqFt(500, 'interior-architectural-painting')
+    convertPlotSqYdsToPaintableSqFt(500, 'rockwall-architectural-textures')
   );
   const [hasInteracted, setHasInteracted] = useState(false);
 
@@ -74,7 +77,7 @@ export function SmartEstimator() {
   const [formError, setFormError] = useState<string | null>(null);
   const [lockedRef, setLockedRef] = useState<string | null>(null);
 
-  const estimate = useMemo(
+  const baseEstimate = useMemo(
     () =>
       calculateProjectEstimate({
         propertyType,
@@ -85,23 +88,49 @@ export function SmartEstimator() {
     [propertyType, areaSqFt, finishTier, wallCondition]
   );
 
-  const whatsappHref = useMemo(
-    () =>
-      buildEstimateWhatsAppUrl(
+  const displayEstimate = useMemo(() => {
+    if (executionMode === 'with-labor') return baseEstimate;
+    return {
+      ...baseEstimate,
+      lowPkr: Math.round((baseEstimate.lowPkr * MATERIAL_ONLY_RATIO) / 1000) * 1000,
+      highPkr: Math.round((baseEstimate.highPkr * MATERIAL_ONLY_RATIO) / 1000) * 1000,
+      rateLowPerSqFt: Math.round(baseEstimate.rateLowPerSqFt * MATERIAL_ONLY_RATIO),
+      rateHighPerSqFt: Math.round(baseEstimate.rateHighPerSqFt * MATERIAL_ONLY_RATIO),
+    };
+  }, [baseEstimate, executionMode]);
+
+  const whatsappHref = useMemo(() => {
+    if (executionMode === 'with-labor') {
+      return buildEstimateWhatsAppUrl(
         { propertyType, areaSqFt, finishTier, wallCondition },
-        estimate
-      ),
-    [propertyType, areaSqFt, finishTier, wallCondition, estimate]
-  );
+        displayEstimate
+      );
+    }
+    const modeMsg = [
+      'Assalam-o-Alaikum Dura-Pro Corporate Desk,',
+      'I calculated a BUILDER MATERIAL-ONLY (WITHOUT LABOR) supply estimate:',
+      `• Property: ${PROPERTY_LABELS[propertyType]}`,
+      `• Area: ${displayEstimate.areaSqFt.toLocaleString('en-US')} sq. ft.`,
+      `• Material: ${FINISH_TIERS[finishTier].label}`,
+      `• Estimated Bulk Material Range: ${formatPkr(displayEstimate.lowPkr)} – ${formatPkr(displayEstimate.highPkr)}`,
+      'Please share bulk trade rates and delivery schedule.',
+    ].join('\n');
+    return `https://wa.me/${BRAND.corporatePhoneDigits}?text=${encodeURIComponent(modeMsg)}`;
+  }, [executionMode, propertyType, areaSqFt, finishTier, wallCondition, displayEstimate]);
 
   useEffect(() => {
     if (!hasInteracted) return;
-    const label = `${formatPkr(estimate.lowPkr)}–${formatPkr(estimate.highPkr)}`;
+    const label = `${formatPkr(displayEstimate.lowPkr)}–${formatPkr(displayEstimate.highPkr)}`;
+    const modeLabel =
+      executionMode === 'with-labor'
+        ? 'Turnkey (Material + Labor)'
+        : 'Builder Supply Only (Without Labor)';
     const msg = [
       'Assalam-o-Alaikum Dura-Pro Team,',
       'I calculated an estimate on your website:',
+      `• Mode: ${modeLabel}`,
       `• Property: ${PROPERTY_LABELS[propertyType]}`,
-      `• Area: ${estimate.areaSqFt.toLocaleString('en-US')} sq. ft.`,
+      `• Area: ${displayEstimate.areaSqFt.toLocaleString('en-US')} sq. ft.`,
       `• System: ${FINISH_TIERS[finishTier].label}`,
       `• Condition: ${CONDITION_MULTIPLIERS[wallCondition].label}`,
       `• Range: ${label}`,
@@ -109,12 +138,13 @@ export function SmartEstimator() {
     setConciergeContext(msg, 'WhatsApp Estimate');
   }, [
     hasInteracted,
+    executionMode,
     propertyType,
     finishTier,
     wallCondition,
-    estimate.areaSqFt,
-    estimate.lowPkr,
-    estimate.highPkr,
+    displayEstimate.areaSqFt,
+    displayEstimate.lowPkr,
+    displayEstimate.highPkr,
     setConciergeContext,
   ]);
 
@@ -166,10 +196,10 @@ export function SmartEstimator() {
   return (
     <section
       id="estimator"
-      className="flex min-h-[calc(100svh-4rem)] w-full flex-col justify-center border-b border-stone bg-travertine px-6 py-12 sm:min-h-[calc(100svh-5rem)] sm:px-10 lg:px-14"
+      className="flex min-h-[calc(100svh-4rem)] w-full scroll-mt-16 flex-col justify-center border-b border-stone bg-travertine px-6 py-12 sm:min-h-[calc(100svh-5rem)] sm:scroll-mt-20 sm:px-10 lg:px-14"
     >
       <div className="w-full">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs font-bold tracking-[0.14em] text-slate-navy sm:text-sm">
               30-Second Quote Calculator
@@ -178,9 +208,46 @@ export function SmartEstimator() {
               Instant PKR Quote.
             </h2>
           </div>
-          <p className="text-sm font-semibold text-taupe">
-            Material + labor included · Free laser verification on site
-          </p>
+
+          {/* With Labor vs Material Only Mode Toggle */}
+          <div
+            role="tablist"
+            aria-label="Quote execution mode"
+            className="flex max-w-full flex-wrap border border-stone bg-alabaster"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={executionMode === 'with-labor'}
+              onClick={() => {
+                setHasInteracted(true);
+                setExecutionMode('with-labor');
+              }}
+              className={`px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors sm:text-sm ${
+                executionMode === 'with-labor'
+                  ? 'bg-umber text-offwhite'
+                  : 'text-taupe hover:bg-travertine hover:text-espresso'
+              }`}
+            >
+              With Labor (Homeowners &amp; Turnkey)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={executionMode === 'material-only'}
+              onClick={() => {
+                setHasInteracted(true);
+                setExecutionMode('material-only');
+              }}
+              className={`px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors sm:text-sm ${
+                executionMode === 'material-only'
+                  ? 'bg-terracotta text-white'
+                  : 'text-taupe hover:bg-travertine hover:text-espresso'
+              }`}
+            >
+              Material Only (Builders · No Labor)
+            </button>
+          </div>
         </div>
 
         <div className="mt-8 grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
@@ -320,12 +387,20 @@ export function SmartEstimator() {
 
             <div className="border-t border-stone pt-6">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-taupe">
-                03. Service &amp; Finish
+                03. Paint or Texture System
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {FINISH_KEYS.map((key) => {
                   const tier = FINISH_TIERS[key];
                   const active = finishTier === key;
+                  const lowRate =
+                    executionMode === 'with-labor'
+                      ? tier.baseLow
+                      : Math.round(tier.baseLow * MATERIAL_ONLY_RATIO);
+                  const highRate =
+                    executionMode === 'with-labor'
+                      ? tier.baseHigh
+                      : Math.round(tier.baseHigh * MATERIAL_ONLY_RATIO);
                   return (
                     <button
                       key={key}
@@ -346,7 +421,7 @@ export function SmartEstimator() {
                           active ? 'text-champagne' : 'text-taupe'
                         }`}
                       >
-                        PKR {tier.baseLow}–{tier.baseHigh}/sf
+                        PKR {lowRate}–{highRate}/sf
                       </span>
                     </button>
                   );
@@ -391,7 +466,9 @@ export function SmartEstimator() {
           >
             <div>
               <p className="text-xs font-bold tracking-[0.14em] text-champagne sm:text-sm">
-                Your Instant Turnkey Range
+                {executionMode === 'with-labor'
+                  ? 'Turnkey Estimate · Material + Labor'
+                  : 'Builder Trade Estimate · Material Only (No Labor)'}
               </p>
 
               <div className="mt-5 border-b border-offwhite/15 pb-7">
@@ -399,23 +476,27 @@ export function SmartEstimator() {
                   data-testid="estimator-pkr-range"
                   className="font-sans text-[clamp(1.85rem,3vw,2.95rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-offwhite tabular-nums"
                 >
-                  {formatPkr(estimate.lowPkr)} – {formatPkr(estimate.highPkr)}
+                  {formatPkr(displayEstimate.lowPkr)} – {formatPkr(displayEstimate.highPkr)}
                 </p>
                 <p className="mt-3 font-mono text-sm font-medium text-offwhite/80 tabular-nums">
-                  PKR {estimate.rateLowPerSqFt}–{estimate.rateHighPerSqFt} / sq. ft. ·{' '}
-                  {estimate.estimatedDaysMin}–{estimate.estimatedDaysMax} days
+                  PKR {displayEstimate.rateLowPerSqFt}–{displayEstimate.rateHighPerSqFt} / sq. ft.{' '}
+                  {executionMode === 'with-labor'
+                    ? `· ${displayEstimate.estimatedDaysMin}–${displayEstimate.estimatedDaysMax} days`
+                    : '· Factory-Direct Dispatch'}
                 </p>
               </div>
 
               <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <dt className="text-offwhite/65">Paintable Area</dt>
+                  <dt className="text-offwhite/65">Coverage Area</dt>
                   <dd className="mt-1 font-mono text-lg font-semibold text-offwhite tabular-nums">
-                    {estimate.areaSqFt.toLocaleString('en-US')} sq. ft.
+                    {displayEstimate.areaSqFt.toLocaleString('en-US')} sq. ft.
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-offwhite/65">Site Moisture Test</dt>
+                  <dt className="text-offwhite/65">
+                    {executionMode === 'with-labor' ? 'Site Moisture Test' : 'Sample Batch'}
+                  </dt>
                   <dd className="mt-1 font-mono text-lg font-semibold text-champagne">
                     PKR 0 (Free)
                   </dd>
@@ -431,7 +512,11 @@ export function SmartEstimator() {
                 data-testid="estimator-whatsapp-cta"
                 className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 text-base font-bold text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#DC610D]"
               >
-                <span>Send Quote on WhatsApp</span>
+                <span>
+                  {executionMode === 'with-labor'
+                    ? 'Send Turnkey Quote on WhatsApp'
+                    : 'Order Material Supply on WhatsApp'}
+                </span>
                 <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
               </a>
 
