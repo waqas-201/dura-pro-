@@ -44,28 +44,27 @@ export function CollectionsExplorer() {
   );
 
   const toggleTrayShade = (shade: ShadeSwatch) => {
-    setTrayIds((prev) => {
-      let next: string[];
-      if (prev.includes(shade.id)) {
-        next = prev.filter((id) => id !== shade.id);
-      } else if (prev.length >= 3) {
-        next = [...prev.slice(1), shade.id];
-      } else {
-        next = [...prev, shade.id];
-      }
+    let next: string[];
+    if (trayIds.includes(shade.id)) {
+      next = trayIds.filter((id) => id !== shade.id);
+    } else if (trayIds.length >= 3) {
+      next = [...trayIds.slice(1), shade.id];
+    } else {
+      next = [...trayIds, shade.id];
+    }
 
-      const selectedList = SHADE_COLLECTIONS.filter((s) => next.includes(s.id))
-        .map((s) => `${s.name} (${s.code})`)
-        .join(', ');
+    setTrayIds(next);
 
-      if (selectedList) {
-        setConciergeContext(
-          `Assalam-o-Alaikum Dura-Pro Team, I would like to order physical sample boards for these shades: ${selectedList}.`,
-          `Samples (${next.length})`
-        );
-      }
-      return next;
-    });
+    const selectedList = SHADE_COLLECTIONS.filter((s) => next.includes(s.id))
+      .map((s) => `${s.name} (${s.code})`)
+      .join(', ');
+
+    if (selectedList) {
+      setConciergeContext(
+        `Assalam-o-Alaikum Dura-Pro Team, I would like to order physical sample boards for these shades: ${selectedList}.`,
+        `Samples (${next.length})`
+      );
+    }
   };
 
   const sampleOrderWhatsApp = buildWhatsAppUrl(
