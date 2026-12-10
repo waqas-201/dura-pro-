@@ -40,7 +40,7 @@ export function SiteHeader() {
           : 'bg-alabaster/92 border-b border-stone/70'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-6 px-5 sm:h-20 sm:px-8 lg:px-12">
+      <div className="flex h-16 w-full items-center justify-between gap-6 px-5 sm:h-20 sm:px-10 lg:px-14">
         {/* Zone 1: Official Dura-Pro transparent logo fitted cleanly into nav */}
         <Link
           href="/"
@@ -87,7 +87,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => openBookingDrawer()}
-            className="hidden sm:inline-flex h-10 items-center justify-center rounded-full bg-umber px-5 text-xs font-medium tracking-[0.04em] text-offwhite whitespace-nowrap shrink-0 transition-colors hover:bg-slate-navy"
+            className="hidden sm:inline-flex h-10 items-center justify-center rounded-full bg-terracotta px-5 text-xs font-semibold tracking-[0.02em] text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#DC610D]"
           >
             Book Free Site Visit
           </button>

@@ -6,8 +6,8 @@ import { SERVICES } from '@/lib/catalog';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-stone bg-alabaster text-espresso">
-      <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+    <footer className="w-full border-t border-stone bg-alabaster text-espresso">
+      <div className="w-full px-6 py-14 sm:px-10 lg:px-14 lg:py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Heritage */}
           <div className="lg:col-span-4">

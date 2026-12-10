@@ -1049,67 +1049,59 @@ export const VILLA_TESTIMONIALS: VillaTestimonial[] = [
     completedDate: 'October 2026',
     systemExecuted: 'Coastal Facade & Hand-Troweled Rockwall',
     shadeOrFinish: 'DP-301 Chalkstone Rockwall',
-    duration: '18 Working Days',
+    duration: '18 Days',
     quote:
-      'Every two summers our sea-facing facade used to blister and flake. Dura-Pro started with moisture meter readings, stripped the compromised plaster properly, and hand-troweled natural Rockwall across the elevation. Their supervisor sent daily WhatsApp photo updates and left our marble porch spotless.',
-    beforeNote:
-      'Salt-air bubbling across the western elevation, chalking emulsion around parapet edges, and rising damp patches along the ground-floor boundary wall.',
-    afterNote:
-      'Mechanically stripped to sound masonry, sealed with penetrating silane moisture barrier, and finished in breathable DP-301 Chalkstone Rockwall under a 7-year UV system.',
+      'Every two summers our sea-facing facade used to blister. Dura-Pro moisture-tested the walls, stripped the bad plaster, and finished it in natural Rockwall with daily WhatsApp updates.',
+    beforeNote: 'Salt-air bubbling on western facade and damp boundary patches.',
+    afterNote: 'Silane damp barrier + 7-year UV DP-301 Chalkstone Rockwall.',
   },
   {
     id: 'clifton-block-4-interior-limewash',
     ownerName: 'Dr. Kamran Siddiqui',
     neighborhood: 'Clifton Block 4, Karachi',
     areaGroup: 'clifton',
-    propertySpec: '500 Sq. Yds. Modernist Residence',
+    propertySpec: '500 Sq. Yds. Residence',
     rating: 5,
     completedDate: 'September 2026',
     systemExecuted: 'Interior Architectural Painting & Limewash',
     shadeOrFinish: 'DP-101 Bahadurabad Linen',
-    duration: '12 Working Days',
+    duration: '12 Days',
     quote:
-      'We stayed in the house during the entire repaint and barely noticed dust or odor. Seeing physical daylight sample boards on our drawing room wall before committing made selecting the undertone effortless, and the knife-sharp edges around our teak paneling look museum-grade.',
-    beforeNote:
-      'Uneven prior contractor roller marks visible under raking afternoon light, hairline ceiling joints in the double-height salon, and faded hallway walls.',
-    afterNote:
-      'Dustless skim-putty leveling, zero-splatter floor & millwork masking, velvet matte DP-101 Bahadurabad Linen throughout, and a hand-troweled mineral limewash feature wall.',
+      'We stayed in the house during the repaint and barely noticed dust or odor. Free daylight sample boards made shade selection effortless and every edge is razor-sharp.',
+    beforeNote: 'Uneven roller marks, ceiling hairline cracks, and faded hallways.',
+    afterNote: 'Dustless skim leveling, masked floors, and velvet-matte DP-101 Linen.',
   },
   {
     id: 'dha-phase-8-waterproofing-exterior',
     ownerName: 'Salman & Nadia Lakhani',
     neighborhood: 'DHA Phase 8, Karachi',
     areaGroup: 'dha',
-    propertySpec: '2,000 Sq. Yds. Sea-Facing Bungalow',
+    propertySpec: '2,000 Sq. Yds. Bungalow',
     rating: 5,
     completedDate: 'August 2026',
     systemExecuted: 'Zero-Demolition Roof Waterproofing & Weather Shield',
     shadeOrFinish: 'DP-203 Sea-Salt Chalk',
-    duration: '14 Working Days',
+    duration: '14 Days',
     quote:
-      'Other contractors wanted to break our entire roof slab tiles to fix monsoon seepage. Dura-Pro diagnosed the parapet joints with a moisture scan, applied a multi-coat elastomeric membrane, and finished our exterior in Sea-Salt Chalk. Upstairs bedrooms feel noticeably cooler and stayed bone-dry through the rains.',
-    beforeNote:
-      'Active monsoon water seepage staining upper-floor master ceilings and intense afternoon solar heat transfer radiating into top-storey bedrooms.',
-    afterNote:
-      'Fillet-joint repair plus 5-coat solar-reflective elastomeric cool-roof membrane with zero tile demolition, paired with elastomeric DP-203 Sea-Salt Chalk exterior protection.',
+      'Others wanted to break our roof tiles to stop monsoon leaks. Dura-Pro sealed the parapet joints with zero demolition—upstairs rooms stayed bone-dry and noticeably cooler.',
+    beforeNote: 'Monsoon ceiling seepage and intense afternoon roof heat transfer.',
+    afterNote: '5-coat cool-roof elastomeric seal (zero demolition) + DP-203 Exterior.',
   },
   {
     id: 'clifton-block-2-wood-pu-interiors',
     ownerName: 'Farah & Humayun Qureshi',
     neighborhood: 'Clifton Block 2, Karachi',
     areaGroup: 'clifton',
-    propertySpec: '600 Sq. Yds. Renovated Villa',
+    propertySpec: '600 Sq. Yds. Villa',
     rating: 5,
     completedDate: 'July 2026',
     systemExecuted: 'Fine Wood PU Lacquer & Architectural Interiors',
     shadeOrFinish: 'DP-104 Clifton Limestone',
-    duration: '15 Working Days',
+    duration: '15 Days',
     quote:
-      'Our solid Burma teak entrance doors and staircase had weathered badly in Clifton humidity. Their millwork artisans stripped every panel back to natural grain and sprayed a silky satin PU finish that looks brand new. Transparent PKR billing with zero surprise add-ons.',
-    beforeNote:
-      'Sun-bleached Burma teak entrance doors with peeling varnish, damp-stained stairwell masonry, and patchy sheen mismatches across earlier touch-ups.',
-    afterNote:
-      'Bare-grain wood restoration with UV-stable matte marine PU lacquer, alkali-locked stairwell primer, and uniform DP-104 Clifton Limestone emulsion across three levels.',
+      'They stripped our weathered Burma teak doors back to bare grain and sprayed a silky satin PU finish. Transparent written PKR billing with zero surprise add-ons.',
+    beforeNote: 'Sun-bleached Burma teak doors and patchy earlier paint touch-ups.',
+    afterNote: 'Marine UV satin PU wood finish + uniform DP-104 Limestone interiors.',
   },
 ];
 
@@ -1142,9 +1134,125 @@ export function filterTestimonialsByArea(
   return VILLA_TESTIMONIALS.filter((item) => item.areaGroup === area);
 }
 
+export interface ArchitecturalPartner {
+  id: string;
+  monogram: string;
+  name: string;
+  discipline: 'developer' | 'consultant';
+  disciplineLabel: string;
+  focusTag: string;
+}
+
+export const ARCHITECTURAL_PARTNERS: ArchitecturalPartner[] = [
+  {
+    id: 'shayan-builders',
+    monogram: 'SB',
+    name: 'Shayan Builders & Developers',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: '4 Landmark Towers',
+  },
+  {
+    id: 'country-group',
+    monogram: 'CG',
+    name: 'Country Group',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'Clifton Coastal High-Rise',
+  },
+  {
+    id: 'indus-structural',
+    monogram: 'IS',
+    name: 'Indus Structural Consultants',
+    discipline: 'consultant',
+    disciplineLabel: 'Structural Consultant',
+    focusTag: 'RCC & Facade QA',
+  },
+  {
+    id: 'zain-group',
+    monogram: 'ZG',
+    name: 'Zain Group Developers',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'Malls & Mixed-Use',
+  },
+  {
+    id: 'al-sadiq-group',
+    monogram: 'AS',
+    name: 'Al Sadiq Group',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'Corporate Trade Centers',
+  },
+  {
+    id: 'clifton-civil-associates',
+    monogram: 'CC',
+    name: 'Clifton Civil & Structural',
+    discipline: 'consultant',
+    disciplineLabel: 'Structural Consultant',
+    focusTag: 'Coastal Envelope Engineering',
+  },
+  {
+    id: 'thara-group',
+    monogram: 'TG',
+    name: 'Thara Group',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'Commercial Turnkey',
+  },
+  {
+    id: 'faizan-builders',
+    monogram: 'FB',
+    name: 'Faizan Builders & Developers',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'High-Rise Developments',
+  },
+  {
+    id: 'maritime-facade-engineers',
+    monogram: 'MF',
+    name: 'Maritime Facade Engineering',
+    discipline: 'consultant',
+    disciplineLabel: 'Structural Consultant',
+    focusTag: 'Waterproofing & Seismic Joints',
+  },
+  {
+    id: 'greystone-developers',
+    monogram: 'GD',
+    name: 'Greystone Developers',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'Luxury Coastal Towers',
+  },
+  {
+    id: 'centric-builders',
+    monogram: 'CB',
+    name: 'Centric Builders & Developers',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'Gulshan Mixed-Use',
+  },
+  {
+    id: 'karachi-atelier-structures',
+    monogram: 'KA',
+    name: 'Karachi Atelier & Structures',
+    discipline: 'consultant',
+    disciplineLabel: 'Structural Consultant',
+    focusTag: 'Villa & BOQ Supervision',
+  },
+];
+
+export function filterPartnersByDiscipline(
+  discipline: 'all' | ArchitecturalPartner['discipline']
+): ArchitecturalPartner[] {
+  if (discipline === 'all') return ARCHITECTURAL_PARTNERS;
+  return ARCHITECTURAL_PARTNERS.filter((partner) => partner.discipline === discipline);
+}
+
 export function getAverageTestimonialRating(items: VillaTestimonial[] = VILLA_TESTIMONIALS): number {
   if (items.length === 0) return 0;
   const total = items.reduce((sum, item) => sum + item.rating, 0);
   return Number((total / items.length).toFixed(1));
 }
+
 

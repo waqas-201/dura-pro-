@@ -7,9 +7,11 @@ import {
   SHADE_COLLECTIONS,
   SHADE_COLLECTION_META,
   VILLA_TESTIMONIALS,
+  ARCHITECTURAL_PARTNERS,
   getServiceBySlug,
   filterProjectsByGroup,
   filterTestimonialsByArea,
+  filterPartnersByDiscipline,
   getAverageTestimonialRating,
 } from './catalog';
 
@@ -74,4 +76,15 @@ test('verified DHA and Clifton villa testimonials support area filtering and bef
     assert.ok(review.afterNote.length > 20);
     assert.ok(review.quote.length > 40);
   }
+});
+
+test('architectural partner ticker includes developers and structural consultants with discipline filter', () => {
+  assert.equal(ARCHITECTURAL_PARTNERS.length, 12);
+  const developers = filterPartnersByDiscipline('developer');
+  const consultants = filterPartnersByDiscipline('consultant');
+  assert.equal(developers.length, 8);
+  assert.equal(consultants.length, 4);
+  assert.equal(filterPartnersByDiscipline('all').length, 12);
+  assert.ok(developers.some((p) => p.name.includes('Shayan')));
+  assert.ok(consultants.some((p) => p.disciplineLabel === 'Structural Consultant'));
 });
