@@ -6,9 +6,9 @@ import { SERVICES } from '@/lib/catalog';
 
 export function SiteFooter() {
   return (
-    <footer className="w-full border-t border-stone bg-alabaster text-espresso">
-      <div className="w-full px-6 py-14 sm:px-10 lg:px-14 lg:py-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
+    <footer className="w-full snap-start border-t border-stone bg-alabaster text-espresso">
+      <div className="w-full px-4 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           {/* Brand & Heritage */}
           <div className="lg:col-span-4">
             <Link

@@ -146,31 +146,31 @@ export function SmartEstimator() {
   return (
     <section
       id="estimator"
-      className="flex min-h-[calc(100svh-4rem)] w-full scroll-mt-16 flex-col justify-center border-b border-stone bg-travertine px-6 py-14 sm:min-h-[calc(100svh-5rem)] sm:scroll-mt-20 sm:px-10 lg:px-14"
+      className="flex min-h-[calc(100svh-4rem)] w-full snap-start flex-col justify-center border-b border-stone bg-travertine px-4 py-6 sm:min-h-[calc(100svh-5rem)] sm:px-10 sm:py-10 lg:px-14"
     >
       <div className="w-full">
         {/* Clean Focused Header */}
         <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.14em] text-slate-navy uppercase sm:text-sm">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-slate-navy uppercase sm:text-sm">
             Instant Estimate
           </p>
-          <h2 className="mt-2 font-sans text-[clamp(2.25rem,4.6vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-espresso text-balance">
+          <h2 className="mt-1 font-sans text-[clamp(1.7rem,4.4vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-espresso text-balance sm:mt-2">
             Get Your Price in 3 Clicks.
           </h2>
         </div>
 
-        <div className="mt-10 grid w-full grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+        <div className="mt-4 grid w-full grid-cols-1 items-stretch gap-4 sm:mt-8 sm:gap-8 lg:grid-cols-12">
           {/* Left: Calm 3-Step Selector */}
-          <div className="flex flex-col justify-between space-y-8 border border-stone bg-alabaster p-7 sm:p-10 lg:col-span-7">
+          <div className="flex flex-col justify-between space-y-4 border border-stone bg-alabaster p-4 sm:space-y-7 sm:p-8 lg:col-span-7">
             {/* Step 1: With Labor vs Material Only */}
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-taupe">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-taupe sm:text-xs">
                 1. Choose Service
               </p>
               <div
                 role="tablist"
                 aria-label="Service delivery mode"
-                className="mt-3 grid grid-cols-2 gap-3"
+                className="mt-2 grid grid-cols-2 gap-2.5 sm:mt-3 sm:gap-3"
               >
                 <button
                   type="button"
@@ -180,7 +180,7 @@ export function SmartEstimator() {
                     setHasInteracted(true);
                     setExecutionMode('with-labor');
                   }}
-                  className={`h-12 border px-4 text-sm font-bold whitespace-nowrap transition-colors ${
+                  className={`h-10 border px-3 text-xs font-bold whitespace-nowrap transition-colors sm:h-12 sm:px-4 sm:text-sm ${
                     executionMode === 'with-labor'
                       ? 'border-umber bg-umber text-offwhite'
                       : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
@@ -196,7 +196,7 @@ export function SmartEstimator() {
                     setHasInteracted(true);
                     setExecutionMode('material-only');
                   }}
-                  className={`h-12 border px-4 text-sm font-bold whitespace-nowrap transition-colors ${
+                  className={`h-10 border px-3 text-xs font-bold whitespace-nowrap transition-colors sm:h-12 sm:px-4 sm:text-sm ${
                     executionMode === 'material-only'
                       ? 'border-umber bg-umber text-offwhite'
                       : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
@@ -209,10 +209,10 @@ export function SmartEstimator() {
 
             {/* Step 2: Core Finish */}
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-taupe">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-taupe sm:text-xs">
                 2. Pick Finish
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="mt-2 grid grid-cols-2 gap-2.5 sm:mt-3 sm:gap-3">
                 {CORE_FINISHES.map((item) => {
                   const active = finishTier === item.id;
                   return (
@@ -221,7 +221,7 @@ export function SmartEstimator() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => handleSelectFinish(item.id)}
-                      className={`h-12 border px-3 text-left text-xs font-bold whitespace-nowrap transition-colors sm:px-4 sm:text-sm ${
+                      className={`h-10 border px-3 text-left text-xs font-bold whitespace-nowrap transition-colors sm:h-12 sm:px-4 sm:text-sm ${
                         active
                           ? 'border-umber bg-umber text-offwhite'
                           : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
@@ -237,15 +237,15 @@ export function SmartEstimator() {
             {/* Step 3: Plot Size + Simple Slider */}
             <div>
               <div className="flex items-baseline justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-taupe">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-taupe sm:text-xs">
                   3. Property Size
                 </p>
-                <span className="font-mono text-sm font-bold text-espresso tabular-nums">
+                <span className="font-mono text-xs font-bold text-espresso tabular-nums sm:text-sm">
                   {areaSqFt.toLocaleString('en-US')} sq. ft.
                 </span>
               </div>
 
-              <div className="mt-3 grid grid-cols-4 gap-2.5">
+              <div className="mt-2 grid grid-cols-4 gap-2 sm:mt-3 sm:gap-2.5">
                 {PLOT_PRESETS.map((sqYds) => {
                   const active = activeSqYds === sqYds;
                   return (
@@ -254,7 +254,7 @@ export function SmartEstimator() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => handleSelectPlot(sqYds)}
-                      className={`h-11 border px-2 font-mono text-xs font-bold tabular-nums whitespace-nowrap transition-colors sm:text-sm ${
+                      className={`h-9 border px-1.5 font-mono text-xs font-bold tabular-nums whitespace-nowrap transition-colors sm:h-11 sm:px-2 sm:text-sm ${
                         active
                           ? 'border-umber bg-umber text-offwhite'
                           : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
@@ -266,7 +266,7 @@ export function SmartEstimator() {
                 })}
               </div>
 
-              <div className="mt-5">
+              <div className="mt-3 sm:mt-5">
                 <label htmlFor="area-sqft-slider" className="sr-only">
                   Adjust wall area in square feet
                 </label>
@@ -282,7 +282,7 @@ export function SmartEstimator() {
                 />
               </div>
 
-              <label className="mt-4 inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-taupe hover:text-espresso">
+              <label className="mt-2.5 inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-taupe hover:text-espresso sm:mt-4 sm:gap-2.5 sm:text-sm">
                 <input
                   type="checkbox"
                   checked={hasDampness}
@@ -300,10 +300,10 @@ export function SmartEstimator() {
           {/* Right: Clean Single-Focus Quote Card */}
           <div
             data-testid="estimator-summary-card"
-            className="flex flex-col justify-between border border-slate-navy/40 bg-umber p-8 text-offwhite sm:p-10 lg:col-span-5"
+            className="flex flex-col justify-between border border-slate-navy/40 bg-umber p-5 text-offwhite sm:p-9 lg:col-span-5"
           >
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-champagne">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-champagne sm:text-xs">
                 {executionMode === 'with-labor'
                   ? 'With Labor · Estimated Total'
                   : 'Material Only · Builder Trade Estimate'}
@@ -311,33 +311,33 @@ export function SmartEstimator() {
 
               <p
                 data-testid="estimator-pkr-range"
-                className="mt-5 font-sans text-[clamp(2rem,3.1vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-offwhite tabular-nums"
+                className="mt-2.5 font-sans text-[clamp(1.6rem,3vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-offwhite tabular-nums sm:mt-5"
               >
                 {formatPkr(displayEstimate.lowPkr)} – {formatPkr(displayEstimate.highPkr)}
               </p>
 
-              <p className="mt-4 font-mono text-sm font-medium text-offwhite/80 tabular-nums">
+              <p className="mt-2 font-mono text-xs font-medium text-offwhite/80 tabular-nums sm:mt-4 sm:text-sm">
                 PKR {displayEstimate.rateLowPerSqFt}–{displayEstimate.rateHighPerSqFt} / sq. ft. ·{' '}
                 {executionMode === 'with-labor'
                   ? `${displayEstimate.estimatedDaysMin}–${displayEstimate.estimatedDaysMax} days`
                   : 'Direct Site Delivery'}
               </p>
 
-              <p className="mt-6 border-t border-offwhite/15 pt-5 text-sm font-medium text-offwhite/80">
+              <p className="mt-3 hidden border-t border-offwhite/15 pt-4 text-sm font-medium text-offwhite/80 sm:mt-6 sm:block sm:pt-5">
                 Free site visit &amp; exact written quote included — no obligation.
               </p>
             </div>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-4 space-y-2.5 sm:mt-8 sm:space-y-4">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="estimator-whatsapp-cta"
-                className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 text-base font-bold text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#DC610D]"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-bold text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#DC610D] sm:h-14 sm:px-6 sm:text-base"
               >
                 <span>Send Quote on WhatsApp</span>
-                <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
               </a>
 
               <div className="text-center">
@@ -347,7 +347,7 @@ export function SmartEstimator() {
                     setShowCallback((prev) => !prev);
                     setFormError(null);
                   }}
-                  className="text-sm font-semibold text-offwhite/80 underline underline-offset-4 transition-colors hover:text-champagne"
+                  className="text-xs font-semibold text-offwhite/80 underline underline-offset-4 transition-colors hover:text-champagne sm:text-sm"
                 >
                   {showCallback ? 'Close callback form' : 'Or request a free callback'}
                 </button>
