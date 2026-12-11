@@ -4,16 +4,10 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 import {
-  PropertyType,
   FinishTier,
-  WallCondition,
   PlotPresetSqYds,
-  PlotPresetMarla,
-  PROPERTY_LABELS,
   FINISH_TIERS,
-  CONDITION_MULTIPLIERS,
   convertPlotSqYdsToPaintableSqFt,
-  convertMarlaToPaintableSqFt,
   calculateProjectEstimate,
   formatPkr,
   buildEstimateWhatsAppUrl,
@@ -21,37 +15,14 @@ import {
 } from '@/lib/estimator';
 import { useConcierge } from './ConciergeProvider';
 
-const PLOT_PRESETS_SQ_YDS: PlotPresetSqYds[] = [120, 250, 500, 1000, 2000];
-const PLOT_PRESETS_MARLA: { value: PlotPresetMarla; label: string }[] = [
-  { value: 5, label: '5 Marla' },
-  { value: 10, label: '10 Marla' },
-  { value: 20, label: '1 Kanal' },
-  { value: 40, label: '2 Kanal' },
+const PLOT_PRESETS: PlotPresetSqYds[] = [120, 250, 500, 1000];
+
+const CORE_FINISHES: { id: FinishTier; label: string }[] = [
+  { id: 'rockwall-architectural-textures', label: 'Rockwall Texture' },
+  { id: 'interior-architectural-painting', label: 'Interior Paint' },
+  { id: 'exterior-coastal-facade', label: 'Coastal Exterior' },
+  { id: 'roof-waterproofing-heatproofing', label: 'Waterproofing' },
 ];
-const PROPERTY_KEYS: PropertyType[] = ['villa', 'apartment', 'commercial', 'high-rise'];
-const FINISH_KEYS: FinishTier[] = [
-  'interior-architectural-painting',
-  'exterior-coastal-facade',
-  'rockwall-architectural-textures',
-  'roof-waterproofing-heatproofing',
-  'epoxy-floor-coatings',
-  'wood-polish-deco-refinishing',
-];
-const SHORT_FINISH_LABELS: Record<FinishTier, string> = {
-  'interior-architectural-painting': 'Interior Painting',
-  'exterior-coastal-facade': 'Coastal Exterior',
-  'rockwall-architectural-textures': 'Rockwall & Textures',
-  'builder-turnkey-highrise': 'High-Rise Turnkey',
-  'roof-waterproofing-heatproofing': 'Roof Waterproofing',
-  'epoxy-floor-coatings': 'Epoxy Flooring',
-  'wood-polish-deco-refinishing': 'Wood Polish & PU',
-};
-const CONDITION_KEYS: WallCondition[] = ['good-existing', 'fresh-plaster', 'dampness-repair'];
-const SHORT_CONDITION_LABELS: Record<WallCondition, string> = {
-  'good-existing': 'Good Walls',
-  'fresh-plaster': 'New Plaster',
-  'dampness-repair': 'Dampness Repair',
-};
 
 const MATERIAL_ONLY_RATIO = 0.56;
 
@@ -59,33 +30,31 @@ export function SmartEstimator() {
   const { setConciergeContext } = useConcierge();
 
   const [executionMode, setExecutionMode] = useState<'with-labor' | 'material-only'>('with-labor');
-  const [propertyType, setPropertyType] = useState<PropertyType>('villa');
   const [finishTier, setFinishTier] = useState<FinishTier>('rockwall-architectural-textures');
-  const [wallCondition, setWallCondition] = useState<WallCondition>('good-existing');
-  const [plotUnit, setPlotUnit] = useState<'sq-yds' | 'marla'>('sq-yds');
   const [activeSqYds, setActiveSqYds] = useState<PlotPresetSqYds | null>(500);
-  const [activeMarla, setActiveMarla] = useState<PlotPresetMarla | null>(null);
   const [areaSqFt, setAreaSqFt] = useState<number>(() =>
     convertPlotSqYdsToPaintableSqFt(500, 'rockwall-architectural-textures')
   );
+  const [hasDampness, setHasDampness] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
-  const [showLockForm, setShowLockForm] = useState(false);
+  const [showCallback, setShowCallback] = useState(false);
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
-  const [clientArea, setClientArea] = useState('DHA Phase 6–8');
   const [formError, setFormError] = useState<string | null>(null);
   const [lockedRef, setLockedRef] = useState<string | null>(null);
+
+  const wallCondition = hasDampness ? 'dampness-repair' : 'good-existing';
 
   const baseEstimate = useMemo(
     () =>
       calculateProjectEstimate({
-        propertyType,
+        propertyType: 'villa',
         areaSqFt,
         finishTier,
         wallCondition,
       }),
-    [propertyType, areaSqFt, finishTier, wallCondition]
+    [areaSqFt, finishTier, wallCondition]
   );
 
   const displayEstimate = useMemo(() => {
@@ -102,64 +71,48 @@ export function SmartEstimator() {
   const whatsappHref = useMemo(() => {
     if (executionMode === 'with-labor') {
       return buildEstimateWhatsAppUrl(
-        { propertyType, areaSqFt, finishTier, wallCondition },
+        { propertyType: 'villa', areaSqFt, finishTier, wallCondition },
         displayEstimate
       );
     }
     const modeMsg = [
       'Assalam-o-Alaikum Dura-Pro Corporate Desk,',
-      'I calculated a BUILDER MATERIAL-ONLY (WITHOUT LABOR) supply estimate:',
-      `• Property: ${PROPERTY_LABELS[propertyType]}`,
+      'I calculated a Material-Only (No Labor) estimate:',
+      `• Finish: ${FINISH_TIERS[finishTier].label}`,
       `• Area: ${displayEstimate.areaSqFt.toLocaleString('en-US')} sq. ft.`,
-      `• Material: ${FINISH_TIERS[finishTier].label}`,
-      `• Estimated Bulk Material Range: ${formatPkr(displayEstimate.lowPkr)} – ${formatPkr(displayEstimate.highPkr)}`,
-      'Please share bulk trade rates and delivery schedule.',
+      `• Estimated Range: ${formatPkr(displayEstimate.lowPkr)} – ${formatPkr(displayEstimate.highPkr)}`,
+      'Please share bulk supply rates.',
     ].join('\n');
     return `https://wa.me/${BRAND.corporatePhoneDigits}?text=${encodeURIComponent(modeMsg)}`;
-  }, [executionMode, propertyType, areaSqFt, finishTier, wallCondition, displayEstimate]);
+  }, [executionMode, areaSqFt, finishTier, wallCondition, displayEstimate]);
 
   useEffect(() => {
     if (!hasInteracted) return;
-    const label = `${formatPkr(displayEstimate.lowPkr)}–${formatPkr(displayEstimate.highPkr)}`;
-    const modeLabel =
-      executionMode === 'with-labor'
-        ? 'Turnkey (Material + Labor)'
-        : 'Builder Supply Only (Without Labor)';
+    const rangeText = `${formatPkr(displayEstimate.lowPkr)}–${formatPkr(displayEstimate.highPkr)}`;
+    const modeLabel = executionMode === 'with-labor' ? 'With Labor' : 'Material Only (No Labor)';
     const msg = [
       'Assalam-o-Alaikum Dura-Pro Team,',
-      'I calculated an estimate on your website:',
+      'I calculated an instant quote on your website:',
       `• Mode: ${modeLabel}`,
-      `• Property: ${PROPERTY_LABELS[propertyType]}`,
+      `• Finish: ${FINISH_TIERS[finishTier].label}`,
       `• Area: ${displayEstimate.areaSqFt.toLocaleString('en-US')} sq. ft.`,
-      `• System: ${FINISH_TIERS[finishTier].label}`,
-      `• Condition: ${CONDITION_MULTIPLIERS[wallCondition].label}`,
-      `• Range: ${label}`,
+      `• Estimate: ${rangeText}`,
     ].join('\n');
     setConciergeContext(msg, 'WhatsApp Estimate');
   }, [
     hasInteracted,
     executionMode,
-    propertyType,
     finishTier,
-    wallCondition,
     displayEstimate.areaSqFt,
     displayEstimate.lowPkr,
     displayEstimate.highPkr,
     setConciergeContext,
   ]);
 
-  const handleSelectSqYds = (sqYds: PlotPresetSqYds) => {
+  const handleSelectPlot = (sqYds: PlotPresetSqYds) => {
     setHasInteracted(true);
     setActiveSqYds(sqYds);
-    setActiveMarla(null);
     setAreaSqFt(convertPlotSqYdsToPaintableSqFt(sqYds, finishTier));
-  };
-
-  const handleSelectMarla = (marla: PlotPresetMarla) => {
-    setHasInteracted(true);
-    setActiveMarla(marla);
-    setActiveSqYds(null);
-    setAreaSqFt(convertMarlaToPaintableSqFt(marla, finishTier));
   };
 
   const handleSelectFinish = (nextFinish: FinishTier) => {
@@ -167,15 +120,12 @@ export function SmartEstimator() {
     setFinishTier(nextFinish);
     if (activeSqYds !== null) {
       setAreaSqFt(convertPlotSqYdsToPaintableSqFt(activeSqYds, nextFinish));
-    } else if (activeMarla !== null) {
-      setAreaSqFt(convertMarlaToPaintableSqFt(activeMarla, nextFinish));
     }
   };
 
   const handleManualArea = (nextArea: number) => {
     setHasInteracted(true);
     setActiveSqYds(null);
-    setActiveMarla(null);
     setAreaSqFt(nextArea);
   };
 
@@ -186,7 +136,7 @@ export function SmartEstimator() {
       return;
     }
     if (!validatePakistaniPhone(clientPhone)) {
-      setFormError('Enter a valid Pakistani mobile number (e.g. +92 333 2166297).');
+      setFormError('Enter a valid Pakistani mobile number.');
       return;
     }
     setFormError(null);
@@ -196,315 +146,189 @@ export function SmartEstimator() {
   return (
     <section
       id="estimator"
-      className="flex min-h-[calc(100svh-4rem)] w-full scroll-mt-16 flex-col justify-center border-b border-stone bg-travertine px-6 py-12 sm:min-h-[calc(100svh-5rem)] sm:scroll-mt-20 sm:px-10 lg:px-14"
+      className="flex min-h-[calc(100svh-4rem)] w-full scroll-mt-16 flex-col justify-center border-b border-stone bg-travertine px-6 py-14 sm:min-h-[calc(100svh-5rem)] sm:scroll-mt-20 sm:px-10 lg:px-14"
     >
       <div className="w-full">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div>
-            <p className="text-xs font-bold tracking-[0.14em] text-slate-navy sm:text-sm">
-              30-Second Quote Calculator
-            </p>
-            <h2 className="mt-2 font-sans text-[clamp(2.25rem,4.6vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-espresso text-balance">
-              Instant PKR Quote.
-            </h2>
-          </div>
-
-          {/* With Labor vs Material Only Mode Toggle */}
-          <div
-            role="tablist"
-            aria-label="Quote execution mode"
-            className="flex max-w-full flex-wrap border border-stone bg-alabaster"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={executionMode === 'with-labor'}
-              onClick={() => {
-                setHasInteracted(true);
-                setExecutionMode('with-labor');
-              }}
-              className={`px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors sm:text-sm ${
-                executionMode === 'with-labor'
-                  ? 'bg-umber text-offwhite'
-                  : 'text-taupe hover:bg-travertine hover:text-espresso'
-              }`}
-            >
-              With Labor (Homeowners &amp; Turnkey)
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={executionMode === 'material-only'}
-              onClick={() => {
-                setHasInteracted(true);
-                setExecutionMode('material-only');
-              }}
-              className={`px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors sm:text-sm ${
-                executionMode === 'material-only'
-                  ? 'bg-terracotta text-white'
-                  : 'text-taupe hover:bg-travertine hover:text-espresso'
-              }`}
-            >
-              Material Only (Builders · No Labor)
-            </button>
-          </div>
+        {/* Clean Focused Header */}
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold tracking-[0.14em] text-slate-navy uppercase sm:text-sm">
+            Instant Estimate
+          </p>
+          <h2 className="mt-2 font-sans text-[clamp(2.25rem,4.6vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-espresso text-balance">
+            Get Your Price in 3 Clicks.
+          </h2>
         </div>
 
-        <div className="mt-8 grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          {/* Left Selector Panel */}
-          <div className="flex flex-col justify-between space-y-6 border border-stone bg-alabaster p-6 sm:p-8 lg:col-span-7">
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.08em] text-taupe">
-                  01. Property
+        <div className="mt-10 grid w-full grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+          {/* Left: Calm 3-Step Selector */}
+          <div className="flex flex-col justify-between space-y-8 border border-stone bg-alabaster p-7 sm:p-10 lg:col-span-7">
+            {/* Step 1: With Labor vs Material Only */}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-taupe">
+                1. Choose Service
+              </p>
+              <div
+                role="tablist"
+                aria-label="Service delivery mode"
+                className="mt-3 grid grid-cols-2 gap-3"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={executionMode === 'with-labor'}
+                  onClick={() => {
+                    setHasInteracted(true);
+                    setExecutionMode('with-labor');
+                  }}
+                  className={`h-12 border px-4 text-sm font-bold whitespace-nowrap transition-colors ${
+                    executionMode === 'with-labor'
+                      ? 'border-umber bg-umber text-offwhite'
+                      : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
+                  }`}
+                >
+                  With Labor
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={executionMode === 'material-only'}
+                  onClick={() => {
+                    setHasInteracted(true);
+                    setExecutionMode('material-only');
+                  }}
+                  className={`h-12 border px-4 text-sm font-bold whitespace-nowrap transition-colors ${
+                    executionMode === 'material-only'
+                      ? 'border-umber bg-umber text-offwhite'
+                      : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
+                  }`}
+                >
+                  Material Only
+                </button>
+              </div>
+            </div>
+
+            {/* Step 2: Core Finish */}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-taupe">
+                2. Pick Finish
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {CORE_FINISHES.map((item) => {
+                  const active = finishTier === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => handleSelectFinish(item.id)}
+                      className={`h-12 border px-3 text-left text-xs font-bold whitespace-nowrap transition-colors sm:px-4 sm:text-sm ${
+                        active
+                          ? 'border-umber bg-umber text-offwhite'
+                          : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Step 3: Plot Size + Simple Slider */}
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-taupe">
+                  3. Property Size
                 </p>
-                <div className="mt-3 grid grid-cols-2 gap-2.5">
-                  {PROPERTY_KEYS.map((key) => {
-                    const active = propertyType === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          setHasInteracted(true);
-                          setPropertyType(key);
-                        }}
-                        className={`h-11 border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
-                          active
-                            ? 'border-umber bg-umber text-offwhite'
-                            : 'border-stone bg-travertine/50 text-espresso hover:border-slate-navy/60'
-                        }`}
-                      >
-                        {PROPERTY_LABELS[key]}
-                      </button>
-                    );
-                  })}
-                </div>
+                <span className="font-mono text-sm font-bold text-espresso tabular-nums">
+                  {areaSqFt.toLocaleString('en-US')} sq. ft.
+                </span>
               </div>
 
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-taupe">
-                    02. Plot Size
-                  </p>
-                  <div
-                    className="inline-flex border border-stone bg-travertine/50"
-                    role="group"
-                    aria-label="Plot unit toggle"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={plotUnit === 'sq-yds'}
-                      onClick={() => setPlotUnit('sq-yds')}
-                      className={`h-7 px-3 text-[11px] font-bold whitespace-nowrap transition-colors ${
-                        plotUnit === 'sq-yds'
-                          ? 'bg-umber text-offwhite'
-                          : 'text-taupe hover:text-espresso'
-                      }`}
-                    >
-                      Sq. Yds.
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={plotUnit === 'marla'}
-                      onClick={() => setPlotUnit('marla')}
-                      className={`h-7 px-3 text-[11px] font-bold whitespace-nowrap transition-colors ${
-                        plotUnit === 'marla'
-                          ? 'bg-umber text-offwhite'
-                          : 'text-taupe hover:text-espresso'
-                      }`}
-                    >
-                      Marla
-                    </button>
-                  </div>
-                </div>
-
-                {plotUnit === 'sq-yds' ? (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {PLOT_PRESETS_SQ_YDS.map((sqYds) => {
-                      const active = activeSqYds === sqYds;
-                      return (
-                        <button
-                          key={sqYds}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => handleSelectSqYds(sqYds)}
-                          className={`h-10 border px-3.5 font-mono text-xs font-semibold tabular-nums whitespace-nowrap transition-colors ${
-                            active
-                              ? 'border-slate-navy bg-slate-navy text-offwhite'
-                              : 'border-stone bg-travertine/50 text-espresso hover:border-slate-navy/60'
-                          }`}
-                        >
-                          {sqYds}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {PLOT_PRESETS_MARLA.map((preset) => {
-                      const active = activeMarla === preset.value;
-                      return (
-                        <button
-                          key={preset.value}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => handleSelectMarla(preset.value)}
-                          className={`h-10 border px-3.5 font-mono text-xs font-semibold tabular-nums whitespace-nowrap transition-colors ${
-                            active
-                              ? 'border-slate-navy bg-slate-navy text-offwhite'
-                              : 'border-stone bg-travertine/50 text-espresso hover:border-slate-navy/60'
-                          }`}
-                        >
-                          {preset.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-
-                <div className="mt-4 flex items-center gap-3">
-                  <label htmlFor="area-sqft-slider" className="sr-only">
-                    Paintable surface area in square feet
-                  </label>
-                  <input
-                    id="area-sqft-slider"
-                    type="range"
-                    min={400}
-                    max={25000}
-                    step={100}
-                    value={Math.min(25000, areaSqFt)}
-                    onChange={(e) => handleManualArea(Number(e.target.value))}
-                    className="h-2 flex-1 cursor-pointer appearance-none bg-stone accent-umber"
-                  />
-                  <span className="font-mono text-sm font-semibold text-espresso tabular-nums whitespace-nowrap shrink-0">
-                    {areaSqFt.toLocaleString('en-US')} sq. ft.
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="border-t border-stone pt-6">
-              <p className="text-xs font-bold uppercase tracking-[0.08em] text-taupe">
-                03. Paint or Texture System
-              </p>
-              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {FINISH_KEYS.map((key) => {
-                  const tier = FINISH_TIERS[key];
-                  const active = finishTier === key;
-                  const lowRate =
-                    executionMode === 'with-labor'
-                      ? tier.baseLow
-                      : Math.round(tier.baseLow * MATERIAL_ONLY_RATIO);
-                  const highRate =
-                    executionMode === 'with-labor'
-                      ? tier.baseHigh
-                      : Math.round(tier.baseHigh * MATERIAL_ONLY_RATIO);
+              <div className="mt-3 grid grid-cols-4 gap-2.5">
+                {PLOT_PRESETS.map((sqYds) => {
+                  const active = activeSqYds === sqYds;
                   return (
                     <button
-                      key={key}
+                      key={sqYds}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => handleSelectFinish(key)}
-                      className={`flex flex-col border px-4 py-3 text-left transition-colors ${
+                      onClick={() => handleSelectPlot(sqYds)}
+                      className={`h-11 border px-2 font-mono text-xs font-bold tabular-nums whitespace-nowrap transition-colors sm:text-sm ${
                         active
                           ? 'border-umber bg-umber text-offwhite'
-                          : 'border-stone bg-travertine/50 text-espresso hover:border-slate-navy/60'
+                          : 'border-stone bg-travertine/40 text-espresso hover:border-umber/50'
                       }`}
                     >
-                      <span className="text-sm font-bold whitespace-nowrap truncate">
-                        {SHORT_FINISH_LABELS[key]}
-                      </span>
-                      <span
-                        className={`mt-1 font-mono text-xs tabular-nums ${
-                          active ? 'text-champagne' : 'text-taupe'
-                        }`}
-                      >
-                        PKR {lowRate}–{highRate}/sf
-                      </span>
+                      {sqYds} Yd
                     </button>
                   );
                 })}
               </div>
-            </div>
 
-            <div className="border-t border-stone pt-6">
-              <p className="text-xs font-bold uppercase tracking-[0.08em] text-taupe">
-                04. Surface Condition
-              </p>
-              <div className="mt-3 grid grid-cols-3 gap-2.5">
-                {CONDITION_KEYS.map((key) => {
-                  const active = wallCondition === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        setHasInteracted(true);
-                        setWallCondition(key);
-                      }}
-                      className={`h-11 border px-3 text-xs font-bold whitespace-nowrap transition-colors sm:text-sm ${
-                        active
-                          ? 'border-umber bg-umber text-offwhite'
-                          : 'border-stone bg-travertine/50 text-espresso hover:border-slate-navy/60'
-                      }`}
-                    >
-                      {SHORT_CONDITION_LABELS[key]}
-                    </button>
-                  );
-                })}
+              <div className="mt-5">
+                <label htmlFor="area-sqft-slider" className="sr-only">
+                  Adjust wall area in square feet
+                </label>
+                <input
+                  id="area-sqft-slider"
+                  type="range"
+                  min={400}
+                  max={25000}
+                  step={100}
+                  value={Math.min(25000, areaSqFt)}
+                  onChange={(e) => handleManualArea(Number(e.target.value))}
+                  className="h-2 w-full cursor-pointer appearance-none bg-stone accent-umber"
+                />
               </div>
+
+              <label className="mt-4 inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-taupe hover:text-espresso">
+                <input
+                  type="checkbox"
+                  checked={hasDampness}
+                  onChange={(e) => {
+                    setHasInteracted(true);
+                    setHasDampness(e.target.checked);
+                  }}
+                  className="h-4 w-4 accent-umber"
+                />
+                <span>Include dampness / seepage treatment</span>
+              </label>
             </div>
           </div>
 
-          {/* Right High-Impact Dark Royal Navy Quote Card */}
+          {/* Right: Clean Single-Focus Quote Card */}
           <div
             data-testid="estimator-summary-card"
-            className="flex flex-col justify-between border border-slate-navy/40 bg-umber p-7 text-offwhite sm:p-9 lg:col-span-5"
+            className="flex flex-col justify-between border border-slate-navy/40 bg-umber p-8 text-offwhite sm:p-10 lg:col-span-5"
           >
             <div>
-              <p className="text-xs font-bold tracking-[0.14em] text-champagne sm:text-sm">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-champagne">
                 {executionMode === 'with-labor'
-                  ? 'Turnkey Estimate · Material + Labor'
-                  : 'Builder Trade Estimate · Material Only (No Labor)'}
+                  ? 'With Labor · Estimated Total'
+                  : 'Material Only · Builder Trade Estimate'}
               </p>
 
-              <div className="mt-5 border-b border-offwhite/15 pb-7">
-                <p
-                  data-testid="estimator-pkr-range"
-                  className="font-sans text-[clamp(1.85rem,3vw,2.95rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-offwhite tabular-nums"
-                >
-                  {formatPkr(displayEstimate.lowPkr)} – {formatPkr(displayEstimate.highPkr)}
-                </p>
-                <p className="mt-3 font-mono text-sm font-medium text-offwhite/80 tabular-nums">
-                  PKR {displayEstimate.rateLowPerSqFt}–{displayEstimate.rateHighPerSqFt} / sq. ft.{' '}
-                  {executionMode === 'with-labor'
-                    ? `· ${displayEstimate.estimatedDaysMin}–${displayEstimate.estimatedDaysMax} days`
-                    : '· Factory-Direct Dispatch'}
-                </p>
-              </div>
+              <p
+                data-testid="estimator-pkr-range"
+                className="mt-5 font-sans text-[clamp(2rem,3.1vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-offwhite tabular-nums"
+              >
+                {formatPkr(displayEstimate.lowPkr)} – {formatPkr(displayEstimate.highPkr)}
+              </p>
 
-              <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <dt className="text-offwhite/65">Coverage Area</dt>
-                  <dd className="mt-1 font-mono text-lg font-semibold text-offwhite tabular-nums">
-                    {displayEstimate.areaSqFt.toLocaleString('en-US')} sq. ft.
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-offwhite/65">
-                    {executionMode === 'with-labor' ? 'Site Moisture Test' : 'Sample Batch'}
-                  </dt>
-                  <dd className="mt-1 font-mono text-lg font-semibold text-champagne">
-                    PKR 0 (Free)
-                  </dd>
-                </div>
-              </dl>
+              <p className="mt-4 font-mono text-sm font-medium text-offwhite/80 tabular-nums">
+                PKR {displayEstimate.rateLowPerSqFt}–{displayEstimate.rateHighPerSqFt} / sq. ft. ·{' '}
+                {executionMode === 'with-labor'
+                  ? `${displayEstimate.estimatedDaysMin}–${displayEstimate.estimatedDaysMax} days`
+                  : 'Direct Site Delivery'}
+              </p>
+
+              <p className="mt-6 border-t border-offwhite/15 pt-5 text-sm font-medium text-offwhite/80">
+                Free site visit &amp; exact written quote included — no obligation.
+              </p>
             </div>
 
-            <div className="mt-8 space-y-3">
+            <div className="mt-8 space-y-4">
               <a
                 href={whatsappHref}
                 target="_blank"
@@ -512,39 +336,37 @@ export function SmartEstimator() {
                 data-testid="estimator-whatsapp-cta"
                 className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 text-base font-bold text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#DC610D]"
               >
-                <span>
-                  {executionMode === 'with-labor'
-                    ? 'Send Turnkey Quote on WhatsApp'
-                    : 'Order Material Supply on WhatsApp'}
-                </span>
+                <span>Send Quote on WhatsApp</span>
                 <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setShowLockForm((prev) => !prev);
-                  setFormError(null);
-                }}
-                className="inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-offwhite/35 px-5 text-sm font-bold text-offwhite whitespace-nowrap transition-colors hover:bg-offwhite/10"
-              >
-                {showLockForm ? 'Hide Callback Form' : 'Lock Rate & Request Callback'}
-              </button>
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowCallback((prev) => !prev);
+                    setFormError(null);
+                  }}
+                  className="text-sm font-semibold text-offwhite/80 underline underline-offset-4 transition-colors hover:text-champagne"
+                >
+                  {showCallback ? 'Close callback form' : 'Or request a free callback'}
+                </button>
+              </div>
 
-              {showLockForm && (
-                <div className="mt-4 border-t border-offwhite/15 pt-4">
+              {showCallback && (
+                <div className="border-t border-offwhite/15 pt-4">
                   {lockedRef ? (
                     <div
                       role="status"
                       data-testid="estimate-locked-confirmation"
                       className="border border-champagne/40 bg-offwhite/5 p-4 text-sm text-offwhite"
                     >
-                      <div className="flex items-center gap-2 text-champagne font-mono font-semibold">
-                        <Check className="h-4 w-4 shrink-0" />
+                      <div className="flex items-center gap-2 font-mono font-semibold text-champagne">
+                        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>{lockedRef}</span>
                       </div>
                       <p className="mt-1.5 text-offwhite/90">
-                        Locked for {clientName} ({clientArea}). Calling {clientPhone} shortly.
+                        Thanks, {clientName}. Calling {clientPhone} shortly.
                       </p>
                     </div>
                   ) : (
@@ -555,56 +377,31 @@ export function SmartEstimator() {
                         </p>
                       )}
                       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        <div>
-                          <label htmlFor="est-name" className="sr-only">
-                            Your Name
-                          </label>
-                          <input
-                            id="est-name"
-                            type="text"
-                            value={clientName}
-                            onChange={(e) => setClientName(e.target.value)}
-                            placeholder="Your Name *"
-                            className="h-11 w-full border border-offwhite/30 bg-umber px-3.5 text-sm text-offwhite placeholder:text-offwhite/55"
-                          />
-                        </div>
-                        <div>
-                          <label htmlFor="est-phone" className="sr-only">
-                            Mobile / WhatsApp
-                          </label>
-                          <input
-                            id="est-phone"
-                            type="tel"
-                            value={clientPhone}
-                            onChange={(e) => setClientPhone(e.target.value)}
-                            placeholder="+92 300 0000000 *"
-                            className="h-11 w-full border border-offwhite/30 bg-umber px-3.5 text-sm text-offwhite placeholder:text-offwhite/55"
-                          />
-                        </div>
+                        <input
+                          id="est-name"
+                          type="text"
+                          value={clientName}
+                          onChange={(e) => setClientName(e.target.value)}
+                          placeholder="Your Name *"
+                          aria-label="Your Name"
+                          className="h-11 w-full border border-offwhite/30 bg-umber px-3.5 text-sm text-offwhite placeholder:text-offwhite/55"
+                        />
+                        <input
+                          id="est-phone"
+                          type="tel"
+                          value={clientPhone}
+                          onChange={(e) => setClientPhone(e.target.value)}
+                          placeholder="+92 300 0000000 *"
+                          aria-label="Mobile or WhatsApp number"
+                          className="h-11 w-full border border-offwhite/30 bg-umber px-3.5 text-sm text-offwhite placeholder:text-offwhite/55"
+                        />
                       </div>
-                      <div className="flex gap-2.5">
-                        <label htmlFor="est-area" className="sr-only">
-                          Karachi Area
-                        </label>
-                        <select
-                          id="est-area"
-                          value={clientArea}
-                          onChange={(e) => setClientArea(e.target.value)}
-                          className="h-11 flex-1 border border-offwhite/30 bg-umber px-3 text-xs font-medium text-offwhite"
-                        >
-                          {BRAND.serviceAreas.map((areaName) => (
-                            <option key={areaName} value={areaName}>
-                              {areaName}
-                            </option>
-                          ))}
-                        </select>
-                        <button
-                          type="submit"
-                          className="h-11 rounded-full bg-offwhite px-6 text-xs font-bold text-umber whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
-                        >
-                          Lock Rate
-                        </button>
-                      </div>
+                      <button
+                        type="submit"
+                        className="h-11 w-full rounded-full bg-offwhite px-6 text-xs font-bold text-umber transition-opacity hover:opacity-90"
+                      >
+                        Request Free Callback
+                      </button>
                     </form>
                   )}
                 </div>
