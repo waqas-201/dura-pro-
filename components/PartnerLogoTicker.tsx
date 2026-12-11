@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Building2, Compass, Pause, Play, ArrowUpRight } from 'lucide-react';
 import {
   ArchitecturalPartner,
@@ -113,29 +114,41 @@ export function PartnerLogoTicker() {
           {marqueeTrack.map((partner, idx) => {
             const isDuplicate = idx >= baseSequence.length;
             const isConsultant = partner.discipline === 'consultant';
-            return (
-              <div
-                key={`${partner.id}-${idx}`}
-                aria-hidden={isDuplicate ? 'true' : undefined}
-                className="flex min-w-[300px] items-center gap-4 border border-stone bg-alabaster px-6 py-5 transition-colors hover:border-slate-navy/60 sm:min-w-[340px]"
-              >
-                <div
-                  className={`relative flex h-12 w-12 shrink-0 items-center justify-center border border-stone bg-travertine font-sans text-base font-extrabold tracking-[0.04em] ${
-                    isConsultant ? 'text-umber' : 'text-slate-navy'
-                  }`}
-                >
-                  <span
-                    className={`absolute inset-x-0 top-0 h-[3px] ${
-                      isConsultant ? 'bg-terracotta' : 'bg-slate-navy'
+            const cardInner = (
+              <>
+                {partner.logo ? (
+                  <div className="flex h-12 min-w-[4.5rem] shrink-0 items-center justify-center border border-umber bg-umber px-2.5 py-1">
+                    <Image
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      width={88}
+                      height={40}
+                      className="h-9 w-auto max-w-[84px] object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`relative flex h-12 w-12 shrink-0 items-center justify-center border border-stone bg-travertine font-sans text-base font-extrabold tracking-[0.04em] ${
+                      isConsultant ? 'text-umber' : 'text-slate-navy'
                     }`}
-                    aria-hidden="true"
-                  />
-                  {partner.monogram}
-                </div>
+                  >
+                    <span
+                      className={`absolute inset-x-0 top-0 h-[3px] ${
+                        isConsultant ? 'bg-terracotta' : 'bg-slate-navy'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {partner.monogram}
+                  </div>
+                )}
 
                 <div className="min-w-0">
-                  <p className="font-sans text-lg font-extrabold leading-tight tracking-[-0.02em] text-espresso whitespace-nowrap">
-                    {partner.name}
+                  <p className="flex items-center gap-1.5 font-sans text-lg font-extrabold leading-tight tracking-[-0.02em] text-espresso whitespace-nowrap">
+                    <span>{partner.name}</span>
+                    {partner.websiteUrl && (
+                      <ArrowUpRight className="h-4 w-4 text-slate-navy shrink-0" aria-hidden="true" />
+                    )}
                   </p>
                   <p className="mt-1 flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.04em] text-taupe whitespace-nowrap">
                     {isConsultant ? (
@@ -148,6 +161,30 @@ export function PartnerLogoTicker() {
                     <span className="text-espresso/80">{partner.focusTag}</span>
                   </p>
                 </div>
+              </>
+            );
+
+            if (partner.websiteUrl && !isDuplicate) {
+              return (
+                <a
+                  key={`${partner.id}-${idx}`}
+                  href={partner.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-w-[320px] items-center gap-4 border border-stone bg-alabaster px-6 py-5 transition-colors hover:border-slate-navy sm:min-w-[360px]"
+                >
+                  {cardInner}
+                </a>
+              );
+            }
+
+            return (
+              <div
+                key={`${partner.id}-${idx}`}
+                aria-hidden={isDuplicate ? 'true' : undefined}
+                className="flex min-w-[300px] items-center gap-4 border border-stone bg-alabaster px-6 py-5 transition-colors hover:border-slate-navy/60 sm:min-w-[340px]"
+              >
+                {cardInner}
               </div>
             );
           })}
@@ -159,13 +196,13 @@ export function PartnerLogoTicker() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           <div>
             <p className="font-mono text-2xl font-semibold text-espresso tabular-nums sm:text-3xl">
-              8 Groups
+              {filterPartnersByDiscipline('developer').length} Groups
             </p>
             <p className="mt-0.5 text-xs font-semibold text-taupe">Real Estate Developers</p>
           </div>
           <div>
             <p className="font-mono text-2xl font-semibold text-espresso tabular-nums sm:text-3xl">
-              4 Firms
+              {filterPartnersByDiscipline('consultant').length} Firms
             </p>
             <p className="mt-0.5 text-xs font-semibold text-taupe">Structural Consultants</p>
           </div>

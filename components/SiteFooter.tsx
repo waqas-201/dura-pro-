@@ -113,7 +113,17 @@ export function SiteFooter() {
                   {BRAND.email}
                 </a>
               </p>
-              <p className="text-taupe">Instagram: {BRAND.instagram}</p>
+              <p className="text-taupe">
+                Instagram:{' '}
+                <a
+                  href={BRAND.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-espresso underline underline-offset-4 transition-colors hover:text-slate-navy"
+                >
+                  {BRAND.instagram}
+                </a>
+              </p>
             </address>
           </div>
         </div>

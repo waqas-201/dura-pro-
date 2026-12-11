@@ -36,6 +36,9 @@ export interface LandmarkProject {
   featured?: boolean;
   image?: string;
   imageAlt?: string;
+  gallery?: string[];
+  projectUrl?: string;
+  developerLogo?: string;
   systemUsed: string;
 }
 
@@ -445,6 +448,123 @@ export const SERVICES: ServiceItem[] = [
 
 export const LANDMARK_PROJECTS: LandmarkProject[] = [
   {
+    id: 'shayan-grand-residency',
+    name: 'Shayan Grand Residency',
+    developer: 'Shayan Builders & Developers',
+    area: 'Main Jinnah Avenue, Karachi',
+    type: 'Residential High-Rise',
+    filterGroup: 'high-rise',
+    scope: 'Full Exterior Weather-Shield & Interior Turnkey',
+    featured: true,
+    image: '/images/projects/shayan-grand-residency-1.jpg',
+    imageAlt: 'Shayan Grand Residency completed high-rise tower exterior on Main Jinnah Avenue, Karachi',
+    gallery: [
+      '/images/projects/shayan-grand-residency-1.jpg',
+      '/images/projects/shayan-grand-residency-2.jpg',
+      '/images/projects/shayan-grand-residency-3.jpg',
+    ],
+    projectUrl: 'https://shayanbuilders.com/shayan-grand-residency/',
+    developerLogo: '/images/partners/shayan-builders-logo.png',
+    systemUsed: 'Turnkey Exterior Weather-Shield + Low-VOC Interior System',
+  },
+  {
+    id: 'garden-square',
+    name: 'Garden Square',
+    developer: 'Shayan Builders & Jumani Group',
+    area: 'Karachi',
+    type: 'Mixed-Use Residential',
+    filterGroup: 'high-rise',
+    scope: 'Exterior Protective Coatings & Interiors',
+    featured: true,
+    image: '/images/projects/garden-square-3.jpg',
+    imageAlt: 'Garden Square three-tower residential elevation by Shayan Builders',
+    gallery: [
+      '/images/projects/garden-square-3.jpg',
+      '/images/projects/garden-square-hero.png',
+    ],
+    projectUrl: 'https://shayanbuilders.com/garden-square/',
+    developerLogo: '/images/partners/shayan-builders-logo.png',
+    systemUsed: 'Alkali-Resistant Exterior Shield & Washable Interior Matte',
+  },
+  {
+    id: 'shayan-iconic-homes',
+    name: 'Shayan Iconic Residency',
+    developer: 'Shayan Builders & Developers',
+    area: 'Karachi',
+    type: 'Residential High-Rise',
+    filterGroup: 'high-rise',
+    scope: 'Turnkey Architectural Painting & Facade Execution',
+    featured: true,
+    image: '/images/projects/shayan-iconic-residency-1.jpg',
+    imageAlt: 'Shayan Iconic Residency twin-tower aerial view during exterior coating works in Karachi',
+    gallery: [
+      '/images/projects/shayan-iconic-residency-1.jpg',
+      '/images/projects/shayan-iconic-residency-2.jpg',
+      '/images/projects/shayan-iconic-residency-3.jpg',
+    ],
+    projectUrl: 'https://shayanbuilders.com/shayan-iconic-residency/',
+    developerLogo: '/images/partners/shayan-builders-logo.png',
+    systemUsed: 'Complete Interior & Exterior Multi-Coat System',
+  },
+  {
+    id: 'shayan-business-avenue',
+    name: 'Shayan Business Avenue',
+    developer: 'Shayan Builders & Developers',
+    area: 'Shahrah-e-Faisal, Karachi',
+    type: 'Corporate Commercial Tower',
+    filterGroup: 'commercial',
+    scope: 'Commercial Tower Coating System & Executive Interiors',
+    featured: true,
+    image: '/images/projects/shayan-business-avenue-2-1.jpg',
+    imageAlt: 'Shayan Business Avenue commercial high-rise elevation on Shahrah-e-Faisal, Karachi',
+    gallery: [
+      '/images/projects/shayan-business-avenue-2-1.jpg',
+      '/images/projects/shayan-business-avenue-2-2.jpg',
+    ],
+    projectUrl: 'https://shayanbuilders.com/shayan-business-avenue-2/',
+    developerLogo: '/images/partners/shayan-builders-logo.png',
+    systemUsed: 'High-Rise Weather-Shield & Corporate Low-VOC Emulsion Suite',
+  },
+  {
+    id: 'iconic-homes',
+    name: 'Iconic Homes',
+    developer: 'Iconic Builders & Developers',
+    area: 'Soldier Bazaar, Karachi',
+    type: 'Residential Apartments',
+    filterGroup: 'high-rise',
+    scope: 'Full Exterior Weather-Shield & Residential Interiors',
+    featured: true,
+    image: '/images/projects/iconic-homes-2.png',
+    imageAlt: 'Iconic Homes completed residential apartment building exterior in Soldier Bazaar, Karachi',
+    gallery: [
+      '/images/projects/iconic-homes-2.png',
+      '/images/projects/iconic-homes-3.png',
+    ],
+    projectUrl: 'https://iconicbuildersdevelopers.pk/portfolio/iconic-homes/',
+    developerLogo: '/images/partners/iconic-builders-logo.png',
+    systemUsed: 'Exterior Alkali-Resistant Weather Coat & Velvet Matte Interiors',
+  },
+  {
+    id: 'hajra-comforts',
+    name: 'Hajra Comforts',
+    developer: 'Iconic Builders & Developers',
+    area: 'Scheme 7, Karachi',
+    type: 'Modern Residential Tower',
+    filterGroup: 'high-rise',
+    scope: 'Exterior Facade Coatings, Stone Accents & Turnkey Interiors',
+    featured: true,
+    image: '/images/projects/hajra-comforts-3.png',
+    imageAlt: 'Hajra Comforts completed apartment tower aerial view opposite Askari Park in Scheme 7, Karachi',
+    gallery: [
+      '/images/projects/hajra-comforts-3.png',
+      '/images/projects/hajra-comforts-2.png',
+      '/images/projects/hajra-comforts-1.png',
+    ],
+    projectUrl: 'https://iconicbuildersdevelopers.pk/portfolio/hajra-comforts/',
+    developerLogo: '/images/partners/iconic-builders-logo.png',
+    systemUsed: 'UV-Stable Exterior Shield & Low-VOC Interior Coating System',
+  },
+  {
     id: 'country-infinity-tower',
     name: 'Country Infinity Tower',
     developer: 'Country Group Builders & Developers',
@@ -456,19 +576,6 @@ export const LANDMARK_PROJECTS: LandmarkProject[] = [
     image: ASSETS.coastalTower,
     imageAlt: 'Coastal luxury high-rise tower facade in Clifton finished with weather-shield coating',
     systemUsed: 'Elastomeric Coastal Weather-Shield & Penetrating Sealer',
-  },
-  {
-    id: 'shayan-grand-residency',
-    name: 'Shayan Grand Residency',
-    developer: 'Shayan Builders & Developers',
-    area: 'Karachi',
-    type: 'Residential High-Rise',
-    filterGroup: 'high-rise',
-    scope: 'Full Exterior Weather-Shield & Interior Turnkey',
-    featured: true,
-    image: ASSETS.heroVilla,
-    imageAlt: 'Shayan Grand Residency architectural stone and exterior weather-shield finish',
-    systemUsed: 'Turnkey Exterior Weather-Shield + Low-VOC Interior System',
   },
   {
     id: 'sadiq-trade-center',
@@ -514,27 +621,8 @@ export const LANDMARK_PROJECTS: LandmarkProject[] = [
     type: 'Luxury Residential Tower',
     filterGroup: 'high-rise',
     scope: 'Facade Coating System & Common Area Finishes',
+    developerLogo: '/images/partners/shayan-builders-logo.png',
     systemUsed: 'UV-Stable Weather-Shield & Textured Lobby Finishes',
-  },
-  {
-    id: 'shayan-iconic-homes',
-    name: 'Shayan Iconic Homes',
-    developer: 'Shayan Builders & Developers',
-    area: 'Karachi',
-    type: 'Residential Complex',
-    filterGroup: 'high-rise',
-    scope: 'Turnkey Architectural Painting',
-    systemUsed: 'Complete Interior & Exterior Multi-Coat System',
-  },
-  {
-    id: 'garden-square',
-    name: 'Garden Square',
-    developer: 'Shayan Builders & Jumani Group',
-    area: 'Karachi',
-    type: 'Mixed-Use Residential',
-    filterGroup: 'high-rise',
-    scope: 'Exterior Protective Coatings & Interiors',
-    systemUsed: 'Alkali-Resistant Exterior Shield & Washable Interior Matte',
   },
   {
     id: 'afroze-mobile-mall-residency',
@@ -1137,6 +1225,8 @@ export function filterTestimonialsByArea(
 export interface ArchitecturalPartner {
   id: string;
   monogram: string;
+  logo?: string;
+  websiteUrl?: string;
   name: string;
   discipline: 'developer' | 'consultant';
   disciplineLabel: string;
@@ -1147,10 +1237,22 @@ export const ARCHITECTURAL_PARTNERS: ArchitecturalPartner[] = [
   {
     id: 'shayan-builders',
     monogram: 'SB',
+    logo: '/images/partners/shayan-builders-logo.png',
+    websiteUrl: 'https://shayanbuilders.com/',
     name: 'Shayan Builders & Developers',
     discipline: 'developer',
     disciplineLabel: 'Real Estate Developer',
-    focusTag: '4 Landmark Towers',
+    focusTag: '5 Landmark Towers',
+  },
+  {
+    id: 'iconic-builders',
+    monogram: 'IB',
+    logo: '/images/partners/iconic-builders-logo.png',
+    websiteUrl: 'https://iconicbuildersdevelopers.pk/',
+    name: 'Iconic Builders & Developers',
+    discipline: 'developer',
+    disciplineLabel: 'Real Estate Developer',
+    focusTag: 'Residential Landmarks',
   },
   {
     id: 'country-group',

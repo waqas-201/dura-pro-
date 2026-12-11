@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { MapPin, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { LANDMARK_PROJECTS } from '@/lib/catalog';
 import { ArchitecturalImage } from './ArchitecturalImage';
@@ -11,7 +12,7 @@ const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=11376252692449333725
 
 export function TestimonialsSection() {
   const { openBookingDrawer } = useConcierge();
-  const featuredLandmarks = LANDMARK_PROJECTS.filter((p) => p.featured && p.image).slice(0, 3);
+  const featuredLandmarks = LANDMARK_PROJECTS.filter((p) => p.featured && p.image).slice(0, 6);
 
   return (
     <section
@@ -41,36 +42,72 @@ export function TestimonialsSection() {
         </Link>
       </div>
 
-      {/* Full-Width 3-Photo Visual Landmark Strip */}
-      <div className="mt-8 grid w-full grid-cols-1 gap-6 sm:grid-cols-3">
-        {featuredLandmarks.map((project) => (
-          <Link
-            key={project.id}
-            href="/projects"
-            className="group relative aspect-[16/10] overflow-hidden border border-stone bg-travertine"
-          >
-            <ArchitecturalImage
-              src={project.image!}
-              alt={project.imageAlt || project.name}
-              fill
-              sizes="(max-width: 640px) 100vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              fallbackLabel={project.name}
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-[#0A183B]/88 via-[#0A183B]/20 to-transparent"
-              aria-hidden="true"
-            />
-            <div className="absolute inset-x-0 bottom-0 p-5">
-              <p className="font-sans text-xl font-extrabold leading-tight tracking-[-0.02em] text-offwhite">
-                {project.name}
-              </p>
-              <p className="mt-1 text-xs font-medium text-offwhite/85">
-                {project.area} · {project.developer}
-              </p>
-            </div>
-          </Link>
-        ))}
+      {/* Full-Width 6-Landmark Visual Strip (3x2 on desktop) */}
+      <div className="mt-8 grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredLandmarks.map((project) => {
+          const cardContent = (
+            <>
+              <ArchitecturalImage
+                src={project.image!}
+                alt={project.imageAlt || project.name}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-[1.03]"
+                fallbackLabel={project.name}
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#0A183B]/95 via-[#0A183B]/30 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                {project.developerLogo && (
+                  <div className="mb-2 inline-flex h-8 items-center justify-center bg-umber/90 px-2.5 py-1">
+                    <Image
+                      src={project.developerLogo}
+                      alt={`${project.developer} logo`}
+                      width={72}
+                      height={32}
+                      className="h-6 w-auto object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                )}
+                <p className="font-sans text-lg font-extrabold leading-tight tracking-[-0.02em] text-offwhite sm:text-xl">
+                  {project.name}
+                </p>
+                <p className="mt-1 text-xs font-medium text-offwhite/85">
+                  {project.area} · {project.developer}
+                </p>
+                {project.projectUrl && (
+                  <p className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-champagne">
+                    <span>View project</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </p>
+                )}
+              </div>
+            </>
+          );
+
+          return project.projectUrl ? (
+            <a
+              key={project.id}
+              href={project.projectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative aspect-[4/3] overflow-hidden border border-stone bg-umber"
+            >
+              {cardContent}
+            </a>
+          ) : (
+            <Link
+              key={project.id}
+              href="/projects"
+              className="group relative aspect-[4/3] overflow-hidden border border-stone bg-umber"
+            >
+              {cardContent}
+            </Link>
+          );
+        })}
       </div>
 
       {/* Authentic Google Reviews Integration Panel (Zero Fake Reviews) */}

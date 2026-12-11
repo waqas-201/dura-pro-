@@ -8,9 +8,9 @@ import { ProjectsPortfolioClient } from '@/components/ProjectsPortfolioClient';
 import { BookServiceButton } from '@/components/BookServiceButton';
 
 export const metadata: Metadata = {
-  title: '16 Karachi Landmark Projects & Developer Portfolio',
+  title: 'Karachi Landmark Projects & Developer Portfolio',
   description:
-    'Explore 16 verified Karachi landmark towers, commercial malls, and coastal developments painted and supplied by Dura-Pro Painting Co. since 2013.',
+    'Explore 50+ Karachi landmark towers, commercial malls, and coastal developments painted and supplied by Dura-Pro Painting Co. since 2013.',
 };
 
 export default function ProjectsPage() {
@@ -30,7 +30,7 @@ export default function ProjectsPage() {
             VERIFIED KARACHI TRACK RECORD · 2013 – 2026
           </p>
           <h1 className="mt-5 max-w-5xl font-sans text-[clamp(2.75rem,6vw,5.4rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-offwhite text-balance">
-            16 Karachi Landmarks. Zero Shortcuts.
+            50+ Karachi Towers. Zero Shortcuts.
           </h1>
           <p className="mt-6 max-w-2xl text-base font-medium leading-relaxed text-offwhite/85 sm:text-xl">
             High-rise towers, commercial malls, coastal facades, and DHA/Clifton villas delivered
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
               href="#portfolio-ledger"
               className="inline-flex h-13 items-center gap-1.5 text-sm font-bold text-champagne underline underline-offset-4 whitespace-nowrap shrink-0 hover:text-offwhite"
             >
-              <span>Jump to 16-Project Ledger</span>
+              <span>Jump to Project Ledger</span>
               <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
@@ -64,7 +64,7 @@ export default function ProjectsPage() {
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             <div>
               <p className="font-sans text-xl font-extrabold text-offwhite tabular-nums sm:text-2xl">
-                16+ Towers
+                50+ Towers
               </p>
               <p className="text-xs font-medium text-offwhite/75">Verified Karachi Landmarks</p>
             </div>

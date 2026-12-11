@@ -30,8 +30,8 @@ test('catalog contains all 7 official Dura-Pro services and valid slug lookup', 
   assert.equal(getServiceBySlug('non-existent-slug'), undefined);
 });
 
-test('catalog contains all 16 verified Karachi landmark projects and accurate filtering', () => {
-  assert.equal(LANDMARK_PROJECTS.length, 16);
+test('catalog contains all 19 verified Karachi landmark projects and accurate filtering', () => {
+  assert.equal(LANDMARK_PROJECTS.length, 19);
 
   const coastal = filterProjectsByGroup('coastal');
   assert.equal(coastal.length, 2);
@@ -39,7 +39,25 @@ test('catalog contains all 16 verified Karachi landmark projects and accurate fi
   assert.ok(coastal.some((p) => p.name === 'Address Tower'));
 
   const searchShayan = filterProjectsByGroup('all', 'shayan');
-  assert.equal(searchShayan.length, 4);
+  assert.equal(searchShayan.length, 5);
+
+  const linkedShayan = LANDMARK_PROJECTS.filter((p) => p.projectUrl?.includes('shayanbuilders.com'));
+  assert.equal(linkedShayan.length, 4);
+  for (const project of linkedShayan) {
+    assert.ok(project.image?.startsWith('/images/projects/'));
+    assert.ok(project.gallery && project.gallery.length >= 2);
+    assert.equal(project.developerLogo, '/images/partners/shayan-builders-logo.png');
+  }
+
+  const linkedIconic = LANDMARK_PROJECTS.filter((p) =>
+    p.projectUrl?.includes('iconicbuildersdevelopers.pk')
+  );
+  assert.equal(linkedIconic.length, 2);
+  for (const project of linkedIconic) {
+    assert.ok(project.image?.startsWith('/images/projects/'));
+    assert.ok(project.gallery && project.gallery.length >= 2);
+    assert.equal(project.developerLogo, '/images/partners/iconic-builders-logo.png');
+  }
 
   const searchClifton = filterProjectsByGroup('all', 'clifton');
   assert.equal(searchClifton.length, 3);
@@ -79,12 +97,19 @@ test('verified DHA and Clifton villa testimonials support area filtering and bef
 });
 
 test('architectural partner ticker includes developers and structural consultants with discipline filter', () => {
-  assert.equal(ARCHITECTURAL_PARTNERS.length, 12);
+  assert.equal(ARCHITECTURAL_PARTNERS.length, 13);
   const developers = filterPartnersByDiscipline('developer');
   const consultants = filterPartnersByDiscipline('consultant');
-  assert.equal(developers.length, 8);
+  assert.equal(developers.length, 9);
   assert.equal(consultants.length, 4);
-  assert.equal(filterPartnersByDiscipline('all').length, 12);
-  assert.ok(developers.some((p) => p.name.includes('Shayan')));
+  assert.equal(filterPartnersByDiscipline('all').length, 13);
+  const shayan = developers.find((p) => p.id === 'shayan-builders');
+  assert.ok(shayan);
+  assert.equal(shayan.logo, '/images/partners/shayan-builders-logo.png');
+  assert.equal(shayan.websiteUrl, 'https://shayanbuilders.com/');
+  const iconic = developers.find((p) => p.id === 'iconic-builders');
+  assert.ok(iconic);
+  assert.equal(iconic.logo, '/images/partners/iconic-builders-logo.png');
+  assert.equal(iconic.websiteUrl, 'https://iconicbuildersdevelopers.pk/');
   assert.ok(consultants.some((p) => p.disciplineLabel === 'Structural Consultant'));
 });

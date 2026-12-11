@@ -1,16 +1,75 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ArrowRight, Check, Phone, ArrowUpRight } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { ArrowRight, Check, Phone, ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/lib/brand';
 import { validatePakistaniPhone } from '@/lib/estimator';
+
+const KARACHI_AREAS = [
+  'DHA Phases 1–8',
+  'Clifton',
+  'Bahadurabad',
+  'PECHS',
+  'SMCHS',
+  'KDA Scheme 1',
+  'Gulshan-e-Iqbal',
+  'Gulistan-e-Johar',
+  'Scheme 33',
+  'Safoora',
+  'North Nazimabad',
+  'Nazimabad',
+  'Federal B Area (FB Area)',
+  'Malir Cantt',
+  'Malir',
+  'Askari 1–5',
+  'Shahrah-e-Faisal',
+  'Karsaz',
+  'Muhammad Ali Society (MACHS)',
+  'Sharfabad',
+  'Tipu Sultan',
+  'Tariq Road',
+  'Bath Island',
+  'Defence View',
+  'Garden East & West',
+  'Soldier Bazaar',
+  'Scheme 7',
+  'Saddar',
+  'Bahria Town Karachi',
+  'Gulshan-e-Maymar',
+  'North Karachi',
+  'Buffer Zone',
+  'Shah Faisal Colony',
+  'Model Colony',
+  'Korangi',
+  'Landhi',
+  'SITE Area',
+  'Liaquatabad',
+] as const;
 
 export function ConversionBanner() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [area, setArea] = useState('DHA Phase 6–8');
+  const [area, setArea] = useState('');
+  const [areaOpen, setAreaOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [bookingRef, setBookingRef] = useState<string | null>(null);
+  const areaBoxRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (areaBoxRef.current && !areaBoxRef.current.contains(event.target as Node)) {
+        setAreaOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const trimmedArea = area.trim();
+  const displayArea = trimmedArea || 'Karachi';
+  const filteredAreas = trimmedArea
+    ? KARACHI_AREAS.filter((item) => item.toLowerCase().includes(trimmedArea.toLowerCase()))
+    : KARACHI_AREAS;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,12 +82,13 @@ export function ConversionBanner() {
       return;
     }
     setError(null);
+    setAreaOpen(false);
     setBookingRef(`DP-FAST-${String(Date.now()).slice(-6)}`);
   };
 
   const whatsappConfirmUrl = buildWhatsAppUrl(
     bookingRef
-      ? `Assalam-o-Alaikum Dura-Pro (${bookingRef}), I booked a free site visit for ${name.trim()} in ${area}. Mobile: ${phone.trim()}.`
+      ? `Assalam-o-Alaikum Dura-Pro (${bookingRef}), I booked a free site visit for ${name.trim()} in ${displayArea}. Mobile: ${phone.trim()}.`
       : 'Assalam-o-Alaikum Dura-Pro, I would like to book a free site visit in Karachi.'
   );
 
@@ -97,7 +157,7 @@ export function ConversionBanner() {
                 <span>CONFIRMED · {bookingRef}</span>
               </div>
               <p className="mt-3 font-sans text-2xl font-extrabold tracking-[-0.02em] text-offwhite sm:text-3xl">
-                Site visit reserved for {name} ({area})
+                Site visit reserved for {name} ({displayArea})
               </p>
               <p className="mt-2 text-sm text-offwhite/80">
                 Our Bahadurabad technical supervisor will call {phone} to confirm your slot.
@@ -118,6 +178,7 @@ export function ConversionBanner() {
                     setBookingRef(null);
                     setName('');
                     setPhone('');
+                    setArea('');
                   }}
                   className="inline-flex h-12 items-center rounded-full border border-offwhite/35 px-5 text-sm font-semibold text-offwhite hover:bg-offwhite/10"
                 >
@@ -173,22 +234,93 @@ export function ConversionBanner() {
                 </div>
               </div>
 
-              <div className="mt-3.5">
+              <div ref={areaBoxRef} className="relative mt-3.5">
                 <label htmlFor="cta-area" className="sr-only">
-                  Karachi Neighborhood
+                  Area in Karachi (optional)
                 </label>
-                <select
-                  id="cta-area"
-                  value={area}
-                  onChange={(e) => setArea(e.target.value)}
-                  className="h-12 w-full border border-offwhite/30 bg-umber px-4 text-base font-medium text-offwhite"
-                >
-                  {BRAND.serviceAreas.map((areaOption) => (
-                    <option key={areaOption} value={areaOption}>
-                      {areaOption}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <input
+                    id="cta-area"
+                    type="text"
+                    role="combobox"
+                    aria-expanded={areaOpen}
+                    aria-controls="cta-area-listbox"
+                    aria-autocomplete="list"
+                    autoComplete="off"
+                    value={area}
+                    onFocus={() => setAreaOpen(true)}
+                    onBlur={() => setAreaOpen(false)}
+                    onChange={(e) => {
+                      setArea(e.target.value);
+                      setAreaOpen(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape' || e.key === 'Enter') setAreaOpen(false);
+                    }}
+                    placeholder="Any Karachi area (optional — search or type)"
+                    className="h-12 w-full border border-offwhite/30 bg-umber pl-4 pr-16 text-base font-medium text-offwhite placeholder:text-offwhite/55"
+                  />
+                  <div className="absolute inset-y-0 right-0 flex items-center gap-0.5 pr-2">
+                    {area && (
+                      <button
+                        type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => {
+                          setArea('');
+                          setAreaOpen(true);
+                        }}
+                        aria-label="Clear Karachi area"
+                        className="flex h-8 w-8 items-center justify-center text-offwhite/70 hover:text-offwhite"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => setAreaOpen((prev) => !prev)}
+                      aria-label={areaOpen ? 'Hide Karachi areas' : 'Show Karachi areas'}
+                      className="flex h-8 w-8 items-center justify-center text-offwhite/75 hover:text-offwhite"
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${areaOpen ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                {areaOpen && filteredAreas.length > 0 && (
+                  <ul
+                    id="cta-area-listbox"
+                    role="listbox"
+                    aria-label="Karachi areas"
+                    className="absolute bottom-full left-0 right-0 z-30 mb-1.5 max-h-56 overflow-y-auto border border-offwhite/30 bg-[#091532] py-1 shadow-xl"
+                  >
+                    {filteredAreas.map((areaOption) => (
+                      <li key={areaOption} role="option" aria-selected={area === areaOption}>
+                        <button
+                          type="button"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            setArea(areaOption);
+                            setAreaOpen(false);
+                          }}
+                          className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-sm font-medium transition-colors ${
+                            area === areaOption
+                              ? 'bg-slate-navy text-offwhite font-bold'
+                              : 'text-offwhite/90 hover:bg-umber hover:text-champagne'
+                          }`}
+                        >
+                          <span>{areaOption}</span>
+                          {area === areaOption && (
+                            <Check className="h-4 w-4 text-champagne shrink-0" aria-hidden="true" />
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <button
