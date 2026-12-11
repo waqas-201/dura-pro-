@@ -295,6 +295,7 @@ export function ConversionBanner() {
                     id="cta-area-listbox"
                     role="listbox"
                     aria-label="Karachi areas"
+                    data-lenis-prevent
                     className="absolute bottom-full left-0 right-0 z-30 mb-1.5 max-h-56 overflow-y-auto border border-offwhite/30 bg-[#091532] py-1 shadow-xl"
                   >
                     {filteredAreas.map((areaOption) => (

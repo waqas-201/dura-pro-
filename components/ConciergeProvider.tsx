@@ -145,6 +145,7 @@ export function ConciergeProvider({ children }: { children: React.ReactNode }) {
 
       {drawerOpen && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-50 flex justify-end bg-umber/50 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"

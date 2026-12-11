@@ -7,6 +7,7 @@ import { ConciergeProvider } from '@/components/ConciergeProvider';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { WhatsAppConcierge } from '@/components/WhatsAppConcierge';
+import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import { JsonLd } from '@/components/JsonLd';
 
 const cormorant = Cormorant_Garamond({
@@ -63,12 +64,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning className="min-h-screen bg-alabaster text-espresso">
         <JsonLd data={buildOrganizationJsonLd()} />
         <ConciergeProvider>
-          <div className="flex min-h-screen flex-col">
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-            <WhatsAppConcierge />
-          </div>
+          <SmoothScrollProvider>
+            <div className="flex min-h-screen flex-col">
+              <SiteHeader />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+              <WhatsAppConcierge />
+            </div>
+          </SmoothScrollProvider>
         </ConciergeProvider>
       </body>
     </html>
